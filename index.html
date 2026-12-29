@@ -64,9 +64,11 @@
   .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .nav-links a {
     text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink);
-    padding: 6px 11px; border-radius: 10px; transition: background .15s, color .15s;
+    padding: 6px 11px; border-radius: 10px; border: 1.5px solid transparent;
+    transition: background .15s, color .15s, border-color .15s;
   }
   .nav-links a:hover { background: var(--gold-soft); color: var(--navy); }
+  .nav-links a.active { background: var(--gold-soft); color: var(--navy); border-color: var(--line-strong); font-weight: 800; }
   .nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -344,7 +346,6 @@
     </nav>
     <div class="nav-actions">
       <button class="btn" id="langBtn" onclick="toggleLang()">English</button>
-      <button class="btn btn-dark" onclick="window.print()" data-ar="طباعة PDF" data-en="Save PDF">طباعة PDF</button>
       <a class="btn btn-wa" href="https://wa.me/201109193323" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a>
     </div>
   </div>
@@ -369,12 +370,11 @@
           <span class="h-tag" data-ar="🎓 كلية الطب — جامعة الأزهر" data-en="🎓 Faculty of Medicine — Al-Azhar">🎓 كلية الطب — جامعة الأزهر</span>
           <span class="h-tag" data-ar="📍 القاهرة، مصر (عن بُعد)" data-en="📍 Cairo, Egypt (Remote)">📍 القاهرة، مصر (عن بُعد)</span>
           <span class="h-tag" dir="ltr">📱 +20 110 919 3323</span>
-          <span class="h-tag" data-ar="🌐 عربي (أم) · إنجليزي B1–B2" data-en="🌐 Arabic (Native) · English B1–B2">🌐 عربي (أم) · إنجليزي B1–B2</span>
+          <span class="h-tag" data-ar="🌐 عربي (أم) · إنجليزي B1–B2 · ألماني (مبتدئ A1)" data-en="🌐 Arabic (Native) · English B1–B2 · German (A1)">🌐 عربي (أم) · إنجليزي B1–B2 · ألماني (مبتدئ A1)</span>
         </div>
         <div class="hero-ctas">
           <a class="btn btn-dark" href="#live" data-ar="🚀 استعرض المنصات الحية" data-en="🚀 Explore Live Platforms">🚀 استعرض المنصات الحية</a>
           <a class="btn btn-wa" href="https://wa.me/201109193323" target="_blank" rel="noopener" data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">تواصل عبر واتساب</a>
-          <a class="btn" href="https://github.com/moazibraheem" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
 
@@ -449,9 +449,9 @@
       <div class="live-grid">
         <!-- Featured: Deutsch 62 -->
         <article class="live-card featured">
-          <div class="peek light" onclick="openModal('assets/live_sites/deutsch_hub.png', 'Deutsch 62 — A1 Interactive Study Hub')">
+          <div class="peek light" onclick="openEmbed('https://deutsch-hub.pages.dev', 'Deutsch 62 — A1 Interactive Study Hub')">
             <img src="assets/live_sites/deutsch_hub.png" alt="Deutsch 62 Hub">
-            <span class="zoom-hint" data-ar="🔍 عرض كاملة" data-en="🔍 Full View">🔍 عرض كاملة</span>
+            <span class="zoom-hint" data-ar="👁️ عرض حي" data-en="👁️ Live View">👁️ عرض حي</span>
           </div>
           <div class="live-body">
             <span class="badge badge-navy" data-ar="منصة Full-Stack · الأحدث" data-en="Full-Stack Platform · Latest">منصة Full-Stack · الأحدث</span>
@@ -468,17 +468,16 @@
               <span class="tag">SRS</span>
             </div>
             <div class="live-foot">
-              <a class="btn btn-dark" href="https://deutsch-hub.pages.dev" target="_blank" rel="noopener" data-ar="🌐 فتح المنصة" data-en="🌐 Visit Live">🌐 فتح المنصة</a>
-              <button class="btn" onclick="openEmbed('https://deutsch-hub.pages.dev', 'Deutsch 62 — A1 Interactive Study Hub')" data-ar="👁️ معاينة داخل الموقع" data-en="👁️ Live Preview">👁️ معاينة داخل الموقع</button>
+              <button class="btn btn-dark" onclick="openEmbed('https://deutsch-hub.pages.dev', 'Deutsch 62 — A1 Interactive Study Hub')" data-ar="👁️ عرض حي" data-en="👁️ Live View">👁️ عرض حي</button>
             </div>
           </div>
         </article>
 
         <!-- Azhar Research Team -->
         <article class="live-card">
-          <div class="peek light" onclick="openModal('assets/live_sites/azhar_research_team.png', 'Azhar Research Team')">
+          <div class="peek light" onclick="openEmbed('https://azhar-research-team.pages.dev', 'Azhar Research Team')">
             <img src="assets/live_sites/azhar_research_team.png" alt="Azhar Research Team">
-            <span class="zoom-hint" data-ar="🔍 عرض كاملة" data-en="🔍 Full View">🔍 عرض كاملة</span>
+            <span class="zoom-hint" data-ar="👁️ عرض حي" data-en="👁️ Live View">👁️ عرض حي</span>
           </div>
           <div class="live-body">
             <span class="badge" data-ar="منصة بحث علمي · Full-Stack" data-en="Research Platform · Full-Stack">منصة بحث علمي · Full-Stack</span>
@@ -494,24 +493,23 @@
               <span class="tag">Audit Log</span>
             </div>
             <div class="live-foot">
-              <a class="btn btn-dark" href="https://azhar-research-team.pages.dev" target="_blank" rel="noopener" data-ar="🌐 فتح المنصة" data-en="🌐 Visit Live">🌐 فتح المنصة</a>
-              <button class="btn" onclick="openEmbed('https://azhar-research-team.pages.dev', 'Azhar Research Team')" data-ar="👁️ معاينة هنا" data-en="👁️ Preview">👁️ معاينة هنا</button>
+              <button class="btn btn-dark" onclick="openEmbed('https://azhar-research-team.pages.dev', 'Azhar Research Team')" data-ar="👁️ عرض حي" data-en="👁️ Live View">👁️ عرض حي</button>
             </div>
           </div>
         </article>
 
         <!-- Psychiatry Theory MCQ Interactive PDF -->
         <article class="live-card">
-          <div class="peek light" onclick="openEmbed('psychiatry-mcq-pdf.html', 'Psychiatry Theory MCQ — Interactive PDF')">
-            <img src="assets/selected/psych_theory_highlighted.png" alt="Psychiatry Theory MCQ PDF">
-            <span class="zoom-hint" data-ar="👁️ تجربة الـ PDF التفاعلي" data-en="👁️ Try Interactive PDF">👁️ تجربة الـ PDF التفاعلي</span>
+          <div class="peek light" onclick="openEmbed('psychiatry-mcq-pdf.html', 'Psychiatry Theory MCQ — Interactive PDF (420 MCQs)')">
+            <img src="assets/live_sites/psych_mcq_pdf_thumb.png" alt="Psychiatry Theory MCQ Interactive PDF">
+            <span class="zoom-hint" data-ar="👁️ تجربة حية" data-en="👁️ Try Live">👁️ تجربة حية</span>
           </div>
           <div class="live-body">
             <span class="badge badge-ok" data-ar="PDF تفاعلي · قابل للضغط" data-en="Interactive Clickable PDF">PDF تفاعلي · قابل للضغط</span>
-            <h3>Psychiatry Theory MCQ — PDF تفاعلي</h3>
-            <p data-ar="نموذج حقيقي مصمّم بنفس شكل المذكرة الـ PDF (صفحات A4 بيضاء)، لكن لما تضغط على أي اختيار يظلّله ويصحّحه فوراً أو بوضع امتحان مع طباعة PDF نظيفة."
-               data-en="A real Data Team 62 A4 PDF-replica booklet where clicking any MCQ option selects and grades it immediately or in Exam Mode, with clean PDF printing.">
-              نموذج حقيقي مصمّم بنفس شكل المذكرة الـ PDF (صفحات A4 بيضاء)، لكن لما تضغط على أي اختيار يظلّله ويصحّحه فوراً أو بوضع امتحان مع طباعة PDF نظيفة.
+            <h3>Psychiatry Theory MCQ — تفاعلي</h3>
+            <p data-ar="نموذج حقيقي مصمّم بنفس شكل المذكرة الـ PDF (صفحات A4 بيضاء)، يضم 420 سؤال اختياري مع تصحيح فوري ووضع امتحان وفلتر للفصول."
+               data-en="A real Data Team 62 A4 PDF-replica booklet containing 420 interactive MCQs with instant grading, Exam Mode, and chapter filtering.">
+              نموذج حقيقي مصمّم بنفس شكل المذكرة الـ PDF (صفحات A4 بيضاء)، يضم 420 سؤال اختياري مع تصحيح فوري ووضع امتحان وفلتر للفصول.
             </p>
             <div class="tag-row">
               <span class="tag">PDF Replica</span>
@@ -519,8 +517,7 @@
               <span class="tag">Study / Exam Mode</span>
             </div>
             <div class="live-foot">
-              <button class="btn btn-dark" onclick="openEmbed('psychiatry-mcq-pdf.html', 'Psychiatry Theory MCQ — Interactive PDF')" data-ar="👁️ معاينة وتجربة هنا" data-en="👁️ Try Here">👁️ معاينة وتجربة هنا</button>
-              <a class="btn" href="psychiatry-mcq-pdf.html" target="_blank" rel="noopener" data-ar="↗ فتح كامل" data-en="↗ Open Full">↗ فتح كامل</a>
+              <button class="btn btn-dark" onclick="openEmbed('psychiatry-mcq-pdf.html', 'Psychiatry Theory MCQ — Interactive PDF (420 MCQs)')" data-ar="👁️ عرض وتجربة" data-en="👁️ Preview">👁️ عرض وتجربة</button>
             </div>
           </div>
         </article>
@@ -632,42 +629,38 @@
         </article>
         <article class="g-card" data-cat="camp">
           <div class="peek light" onclick="openEmbed('https://azhar-research-team.pages.dev/research-guide.html', 'الدليل الشامل للبحث العلمي (35 محاضرة)')">
-            <img src="assets/research_mindmap_sepia.png" alt="Research Guide Warm Paper Theme"><span class="zoom-hint">👁️ فتح الموقع</span>
+            <img src="assets/research_mindmap_sepia.png" alt="Research Guide Warm Paper Theme"><span class="zoom-hint">👁️ عرض حي</span>
           </div>
           <div class="g-body">
             <h3>الدليل الشامل للبحث العلمي (35 محاضرة)</h3>
-            <p style="margin-bottom:8px;">خرائط ذهنية تفاعلية بالمظهر الدافئ الورقي، بحث لحظي، وتتبع تقدم.</p>
-            <button type="button" class="btn btn-dark" style="padding:5px 11px;font-size:12px;" onclick="openEmbed('https://azhar-research-team.pages.dev/research-guide.html', 'الدليل الشامل للبحث العلمي (35 محاضرة)')">🌐 فتح الدليل الشامل</button>
+            <p>خرائط ذهنية تفاعلية بالمظهر الدافئ الورقي، بحث لحظي، وتتبع تقدم.</p>
           </div>
         </article>
         <article class="g-card" data-cat="psych">
-          <div class="peek light" onclick="openEmbed('pdfs/Psychiatry_Theory_MCQ.pdf', 'Psychiatry Theory MCQ — الملف كامل (63 صفحة)')">
-            <img src="assets/selected/psych_theory_highlighted.png" alt="Psychiatry Full PDF"><span class="zoom-hint">📄 عرض الـ PDF كامل</span>
+          <div class="peek light" onclick="openModal('assets/selected/psych_theory_highlighted.png', 'Psychiatry Theory MCQ — معاينة')">
+            <img src="assets/selected/psych_theory_highlighted.png" alt="Psychiatry PDF"><span class="zoom-hint">🔍</span>
           </div>
           <div class="g-body">
-            <h3>Psychiatry Theory MCQ — الملف كامل</h3>
-            <p style="margin-bottom:8px;">مذكرة بنك الأسئلة الكاملة (63 صفحة) مع إمكانية العرض والتحميل.</p>
-            <a class="btn btn-dark" style="padding:5px 11px;font-size:12px;" href="pdfs/Psychiatry_Theory_MCQ.pdf" target="_blank" rel="noopener">📄 فتح PDF كامل</a>
+            <h3>Psychiatry Theory MCQ — مذكرة PDF</h3>
+            <p>مذكرة بنك الأسئلة الكاملة (63 صفحة) بتنسيق منظم للطباعة والمراجعة.</p>
           </div>
         </article>
         <article class="g-card" data-cat="anatomy">
-          <div class="peek light" onclick="openEmbed('pdfs/Anatomy_Urinary.pdf', 'Anatomy Urinary — الملف كامل')">
-            <img src="assets/final_picks/anatomy_urinary_p26.png" alt="Anatomy Urinary Full PDF"><span class="zoom-hint">📄 عرض الـ PDF كامل</span>
+          <div class="peek light" onclick="openModal('assets/final_picks/anatomy_urinary_p26.png', 'Anatomy Urinary — معاينة')">
+            <img src="assets/final_picks/anatomy_urinary_p26.png" alt="Anatomy Urinary PDF"><span class="zoom-hint">🔍</span>
           </div>
           <div class="g-body">
-            <h3>Anatomy Urinary — الملف كامل</h3>
-            <p style="margin-bottom:8px;">ملف الأناتومي الكامل بتصميم بصري وألوان ورسومات واضحة.</p>
-            <a class="btn btn-dark" style="padding:5px 11px;font-size:12px;" href="pdfs/Anatomy_Urinary.pdf" target="_blank" rel="noopener">📄 فتح PDF كامل</a>
+            <h3>Anatomy Urinary — مذكرة PDF</h3>
+            <p>ملف الأناتومي الكامل بتصميم بصري وألوان ورسومات واضحة.</p>
           </div>
         </article>
         <article class="g-card" data-cat="anatomy">
-          <div class="peek light" onclick="openEmbed('pdfs/Embryo_Urinary.pdf', 'Embryology Urinary — الملف كامل')">
-            <img src="assets/final_picks/embryo_urinary_p20.png" alt="Embryology Urinary Full PDF"><span class="zoom-hint">📄 عرض الـ PDF كامل</span>
+          <div class="peek light" onclick="openModal('assets/final_picks/embryo_urinary_p20.png', 'Embryology Urinary — معاينة')">
+            <img src="assets/final_picks/embryo_urinary_p20.png" alt="Embryology Urinary PDF"><span class="zoom-hint">🔍</span>
           </div>
           <div class="g-body">
-            <h3>Embryology Urinary — الملف كامل</h3>
-            <p style="margin-bottom:8px;">ملف الإمبريولوجي الكامل مع الرسومات والمقارنات البصرية.</p>
-            <a class="btn btn-dark" style="padding:5px 11px;font-size:12px;" href="pdfs/Embryo_Urinary.pdf" target="_blank" rel="noopener">📄 فتح PDF كامل</a>
+            <h3>Embryology Urinary — مذكرة PDF</h3>
+            <p>ملف الإمبريولوجي الكامل مع الرسومات والمقارنات البصرية.</p>
           </div>
         </article>
       </div>
@@ -773,10 +766,7 @@
   <div class="modal-inner" onclick="event.stopPropagation()">
     <div class="modal-head">
       <strong id="mTitle">عرض العمل</strong>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <a class="btn btn-gold" id="mOpenExt" href="#" target="_blank" rel="noopener" style="display:none;padding:5px 11px;font-size:12px;">↗ فتح في تبويب</a>
-        <button class="btn btn-dark" onclick="closeModal()">✕ إغلاق</button>
-      </div>
+      <button class="btn btn-dark" onclick="closeModal()">✕ إغلاق</button>
     </div>
     <div class="modal-body" id="mBody"><img id="mImg" src="" alt="Preview"></div>
   </div>
@@ -801,7 +791,6 @@
     });
   }
   function openModal(src, title) {
-    document.getElementById('mOpenExt').style.display = 'none';
     const body = document.getElementById('mBody');
     body.style.padding = '14px';
     body.innerHTML = `<img src="${src}" alt="${title || 'Preview'}" style="max-width:100%;height:auto;border-radius:8px;">`;
@@ -809,12 +798,9 @@
     document.getElementById('modal').classList.add('show');
   }
   function openEmbed(url, title) {
-    const ext = document.getElementById('mOpenExt');
-    ext.href = url;
-    ext.style.display = 'inline-flex';
     const body = document.getElementById('mBody');
     body.style.padding = '0';
-    body.innerHTML = `<iframe src="${url}" title="${title || 'Preview'}" style="width:100%;height:80vh;border:none;background:#fff;display:block;"></iframe>`;
+    body.innerHTML = `<iframe src="${url}" title="${title || 'Preview'}" style="width:100%;height:82vh;border:none;background:#fff;display:block;"></iframe>`;
     document.getElementById('mTitle').textContent = title || 'معاينة حية';
     document.getElementById('modal').classList.add('show');
   }
@@ -823,6 +809,20 @@
     document.getElementById('mBody').innerHTML = '';
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Active section scroll-spy highlight box in navbar
+  const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const spySections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function updateSpy() {
+    const y = window.scrollY + 130;
+    let cur = spySections[0]?.id || '';
+    for (const s of spySections) {
+      if (s.offsetTop <= y) cur = s.id;
+    }
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }
+  window.addEventListener('scroll', updateSpy, { passive: true });
+  updateSpy();
 </script>
 </body>
 </html>
