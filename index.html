@@ -341,7 +341,6 @@
       <a href="#timeline" data-ar="المسار والخبرة" data-en="Experience">المسار والخبرة</a>
       <a href="#gallery" data-ar="معرض الأعمال" data-en="Portfolio">معرض الأعمال</a>
       <a href="#skills" data-ar="المهارات" data-en="Skills">المهارات</a>
-      <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
     </nav>
     <div class="nav-actions">
       <button class="btn" id="langBtn" onclick="toggleLang()">English</button>
@@ -470,7 +469,7 @@
             </div>
             <div class="live-foot">
               <a class="btn btn-dark" href="https://deutsch-hub.pages.dev" target="_blank" rel="noopener" data-ar="🌐 فتح المنصة" data-en="🌐 Visit Live">🌐 فتح المنصة</a>
-              <button class="btn" onclick="openModal('assets/live_sites/deutsch_hub.png', 'Deutsch 62 — A1 Interactive Study Hub')" data-ar="🔍 تكبير الصورة" data-en="🔍 Expand">🔍 تكبير الصورة</button>
+              <button class="btn" onclick="openEmbed('https://deutsch-hub.pages.dev', 'Deutsch 62 — A1 Interactive Study Hub')" data-ar="👁️ معاينة داخل الموقع" data-en="👁️ Live Preview">👁️ معاينة داخل الموقع</button>
             </div>
           </div>
         </article>
@@ -496,30 +495,32 @@
             </div>
             <div class="live-foot">
               <a class="btn btn-dark" href="https://azhar-research-team.pages.dev" target="_blank" rel="noopener" data-ar="🌐 فتح المنصة" data-en="🌐 Visit Live">🌐 فتح المنصة</a>
+              <button class="btn" onclick="openEmbed('https://azhar-research-team.pages.dev', 'Azhar Research Team')" data-ar="👁️ معاينة هنا" data-en="👁️ Preview">👁️ معاينة هنا</button>
             </div>
           </div>
         </article>
 
-        <!-- Telegram Agent Hub -->
+        <!-- Psychiatry Theory MCQ Interactive PDF -->
         <article class="live-card">
-          <div class="peek" onclick="openModal('assets/live_sites/telegram_agent_hub.png', 'Telegram Agent Hub')">
-            <img src="assets/live_sites/telegram_agent_hub.png" alt="Telegram Agent Hub">
-            <span class="zoom-hint" data-ar="🔍 عرض كاملة" data-en="🔍 Full View">🔍 عرض كاملة</span>
+          <div class="peek light" onclick="openEmbed('psychiatry-mcq-pdf.html', 'Psychiatry Theory MCQ — Interactive PDF')">
+            <img src="assets/selected/psych_theory_highlighted.png" alt="Psychiatry Theory MCQ PDF">
+            <span class="zoom-hint" data-ar="👁️ تجربة الـ PDF التفاعلي" data-en="👁️ Try Interactive PDF">👁️ تجربة الـ PDF التفاعلي</span>
           </div>
           <div class="live-body">
-            <span class="badge badge-navy" data-ar="أتمتة ووكلاء AI" data-en="AI Agents &amp; Automation">أتمتة ووكلاء AI</span>
-            <h3>Telegram Agent Hub</h3>
-            <p data-ar="لوحة تحكم ويب لإدارة بوتات ووكلاء تيليجرام، ربط مفاتيح الـ API الشخصية بأمان، وتنظيم النماذج المجانية وسير العمل التلقائي من واجهة موحدة."
-               data-en="Web control center for managing Telegram agent bots, personal API keys, free model routing, and automated workflows in one clean dashboard.">
-              لوحة تحكم ويب لإدارة بوتات ووكلاء تيليجرام، ربط مفاتيح الـ API الشخصية بأمان، وتنظيم النماذج المجانية وسير العمل التلقائي من واجهة موحدة.
+            <span class="badge badge-ok" data-ar="PDF تفاعلي · قابل للضغط" data-en="Interactive Clickable PDF">PDF تفاعلي · قابل للضغط</span>
+            <h3>Psychiatry Theory MCQ — PDF تفاعلي</h3>
+            <p data-ar="نموذج حقيقي مصمّم بنفس شكل المذكرة الـ PDF (صفحات A4 بيضاء)، لكن لما تضغط على أي اختيار يظلّله ويصحّحه فوراً أو بوضع امتحان مع طباعة PDF نظيفة."
+               data-en="A real Data Team 62 A4 PDF-replica booklet where clicking any MCQ option selects and grades it immediately or in Exam Mode, with clean PDF printing.">
+              نموذج حقيقي مصمّم بنفس شكل المذكرة الـ PDF (صفحات A4 بيضاء)، لكن لما تضغط على أي اختيار يظلّله ويصحّحه فوراً أو بوضع امتحان مع طباعة PDF نظيفة.
             </p>
             <div class="tag-row">
-              <span class="tag">Telegram API</span>
-              <span class="tag">Multi-Agent</span>
-              <span class="tag">OAuth</span>
+              <span class="tag">PDF Replica</span>
+              <span class="tag">14 Past-Year MCQs</span>
+              <span class="tag">Study / Exam Mode</span>
             </div>
             <div class="live-foot">
-              <a class="btn btn-dark" href="https://telegram-agent-hub.pages.dev" target="_blank" rel="noopener" data-ar="🌐 فتح المنصة" data-en="🌐 Visit Live">🌐 فتح المنصة</a>
+              <button class="btn btn-dark" onclick="openEmbed('psychiatry-mcq-pdf.html', 'Psychiatry Theory MCQ — Interactive PDF')" data-ar="👁️ معاينة وتجربة هنا" data-en="👁️ Try Here">👁️ معاينة وتجربة هنا</button>
+              <a class="btn" href="psychiatry-mcq-pdf.html" target="_blank" rel="noopener" data-ar="↗ فتح كامل" data-en="↗ Open Full">↗ فتح كامل</a>
             </div>
           </div>
         </article>
@@ -541,27 +542,6 @@
               <span class="tag">100 MCQs</span>
               <span class="tag">Study / Exam Mode</span>
               <span class="tag">Responsive</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Psychiatry 62 -->
-        <article class="live-card">
-          <div class="peek" onclick="openModal('assets/live_sites/psych62_vercel.png', 'Psychiatry 62 — محطات العملي')">
-            <img src="assets/live_sites/psych62_vercel.png" alt="Psychiatry 62">
-            <span class="zoom-hint" data-ar="🔍 عرض كاملة" data-en="🔍 Full View">🔍 عرض كاملة</span>
-          </div>
-          <div class="live-body">
-            <span class="badge badge-ok" data-ar="Data Team 62 · عملي تفاعلي" data-en="Data Team 62 · Practical">Data Team 62 · عملي تفاعلي</span>
-            <h3>Psychiatry 62 — محطات العملي</h3>
-            <p data-ar="منصة عملي السيكاتري (39 محطة صور، 8 محاور، إخفاء وإظهار الإجابات، وتتبع التقدم لحظياً)."
-               data-en="Psychiatry 62 practical platform featuring 39 image stations, 8 axes, answer reveals, and live progress tracking.">
-              منصة عملي السيكاتري (39 محطة صور، 8 محاور، إخفاء وإظهار الإجابات، وتتبع التقدم لحظياً).
-            </p>
-            <div class="tag-row">
-              <span class="tag">39 Stations</span>
-              <span class="tag">Active Recall</span>
-              <span class="tag">Progress Sync</span>
             </div>
           </div>
         </article>
@@ -752,7 +732,7 @@
       <div class="grid-2">
         <div class="bot-card"><div class="bot-ico">🌉</div><div><h3>WhatsApp–Telegram Bridge &amp; Unified Chat Hub</h3><p>جسر ربط محلي يوحّد محادثات WhatsApp وTelegram في لوحة تحكم واحدة مع API داخلي آمن.</p><div class="tag-row"><span class="tag">Python</span><span class="tag">Baileys</span><span class="tag">Telethon</span></div></div></div>
         <div class="bot-card"><div class="bot-ico">🧠</div><div><h3>Data62 NextGen Agent &amp; Desktop Agent</h3><p>أنظمة وكلاء AI ومحرك تحليل بيانات لأتمتة المهام وخطوط إنتاج الملفات الطبية.</p><div class="tag-row"><span class="tag">AI Agents</span><span class="tag">Python</span><span class="tag">n8n</span></div></div></div>
-        <div class="bot-card"><div class="bot-ico">🤖</div><div><h3>Telegram Agent Hub &amp; AGTelegram</h3><p>منظومة بوتات لإدارة القنوات والمجموعات مع أوامر تحكم (ON/OFF) وربط بـ AI.</p><div class="tag-row"><span class="tag">Telegram API</span><span class="tag">ChatGPT Bot</span><span class="tag">Python</span></div></div></div>
+        <div class="bot-card"><div class="bot-ico">🤖</div><div><h3>AGTelegram &amp; Automation Bots</h3><p>بوتات لإدارة القنوات والمجموعات مع أوامر تحكم (ON/OFF) وربط بـ AI.</p><div class="tag-row"><span class="tag">Telegram API</span><span class="tag">ChatGPT Bot</span><span class="tag">Python</span></div></div></div>
         <div class="bot-card"><div class="bot-ico">🎓</div><div><h3>studyos-quiz-bot</h3><p>بوت اختبارات ومذاكرة تفاعلي على تيليجرام لتقديم الأسئلة وتصحيحها تلقائياً.</p><div class="tag-row"><span class="tag">EdTech Bot</span><span class="tag">Quizzes</span><span class="tag">D1</span></div></div></div>
         <div class="bot-card"><div class="bot-ico">🎙️</div><div><h3>Universal Transcribe Bot &amp; Media Tools</h3><p>تفريغ محاضرات عربي/إنجليزي وتحميل ومعالجة صوت وفيديو بـ ffmpeg وyt-dlp.</p><div class="tag-row"><span class="tag">Transcription</span><span class="tag">ffmpeg</span><span class="tag">yt-dlp</span></div></div></div>
         <div class="bot-card"><div class="bot-ico">⚡</div><div><h3>Data62 Antigravity 77 Skills Library</h3><p>مكتبة من 77 مهارة وسير عمل قابلة لإعادة الاستخدام في صناعة المحتوى وفحص الجودة.</p><div class="tag-row"><span class="tag">77 AI Skills</span><span class="tag">QA Gates</span><span class="tag">Prompt Eng.</span></div></div></div>
@@ -807,42 +787,18 @@
         <div class="card">
           <div class="card-ico">🌐</div>
           <h3 data-ar="اللغات" data-en="Languages">اللغات</h3>
-          <div class="lang-row"><strong>العربية</strong><span class="badge badge-ok" style="margin:0;">اللغة الأم</span></div>
-          <div class="lang-row"><strong>الإنجليزية</strong><span class="badge" style="margin:0;">B1–B2 (قراءة ومحتوى طبي وتقني)</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services">
-      <div class="sec-head">
-        <div>
-          <span class="sec-kicker" data-ar="الخدمات" data-en="SERVICES">الخدمات</span>
-          <h2 data-ar="الخدمات والأسعار الواقعية" data-en="Services &amp; Market Rates">الخدمات والأسعار الواقعية</h2>
-          <p data-ar="أسعار متوازنة ومناسبة للسوق الفعلي (مستقل / نفذلي / خمسات / Fiverr)."
-             data-en="Market-aligned rates suited for Mostaql, Nafezly, Khamsat, and Fiverr.">
-            أسعار متوازنة ومناسبة للسوق الفعلي (مستقل / نفذلي / خمسات / Fiverr).
-          </p>
-        </div>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-ico">📚</div>
-          <h3>Anki &amp; مذكرات PDF</h3>
-          <p style="margin-bottom:12px;">تحويل PDF والمحاضرات لكروت Anki (.apkg) أو تنسيق مذكرة وبنك أسئلة احترافي جاهز للطباعة.</p>
-          <span class="badge badge-ok" style="margin:0;">بسيط: $5–$15 · ملف كامل: $20–$50+</span>
-        </div>
-        <div class="card">
-          <div class="card-ico">💻</div>
-          <h3>اختبارات HTML ومعسكرات</h3>
-          <p style="margin-bottom:12px;">صفحة اختبار تفاعلي أو لوحة Revision Camp كاملة متجاوبة مع الموبايل والويندوز.</p>
-          <span class="badge badge-ok" style="margin:0;">كويز بسيط: $15–$25 · معسكر كامل: $30–$50+</span>
-        </div>
-        <div class="card">
-          <div class="card-ico">🤖</div>
-          <h3>بوتات Telegram / WhatsApp / n8n</h3>
-          <p style="margin-bottom:12px;">بوتات ردود آلية، ربط قواعد بيانات وAPIs، أو وكلاء ذكاء اصطناعي (AI Agents).</p>
-          <span class="badge badge-ok" style="margin:0;">بوت بسيط: $10–$25 · AI / API: $30–$50+</span>
+          <div class="lang-row">
+            <div><strong data-ar="العربية" data-en="Arabic">العربية</strong><div style="font-size:11.5px;color:var(--muted);" data-ar="قراءة · تحدث · استماع" data-en="Reading · Speaking · Listening">قراءة · تحدث · استماع</div></div>
+            <span class="badge badge-ok" style="margin:0;" data-ar="اللغة الأم" data-en="Native">اللغة الأم</span>
+          </div>
+          <div class="lang-row">
+            <div><strong data-ar="الإنجليزية" data-en="English">الإنجليزية</strong><div style="font-size:11.5px;color:var(--muted);" data-ar="قراءة · تحدث · استماع" data-en="Reading · Speaking · Listening">قراءة · تحدث · استماع</div></div>
+            <span class="badge" style="margin:0;">B1–B2</span>
+          </div>
+          <div class="lang-row">
+            <div><strong data-ar="الألمانية" data-en="German">الألمانية</strong><div style="font-size:11.5px;color:var(--muted);" data-ar="قراءة · تحدث · استماع" data-en="Reading · Speaking · Listening">قراءة · تحدث · استماع</div></div>
+            <span class="badge badge-navy" style="margin:0;" data-ar="مبتدئ (A1)" data-en="Beginner (A1)">مبتدئ (A1)</span>
+          </div>
         </div>
       </div>
     </section>
@@ -874,9 +830,12 @@
   <div class="modal-inner" onclick="event.stopPropagation()">
     <div class="modal-head">
       <strong id="mTitle">عرض العمل</strong>
-      <button class="btn btn-dark" onclick="closeModal()">✕ إغلاق</button>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a class="btn btn-gold" id="mOpenExt" href="#" target="_blank" rel="noopener" style="display:none;padding:5px 11px;font-size:12px;">↗ فتح في تبويب</a>
+        <button class="btn btn-dark" onclick="closeModal()">✕ إغلاق</button>
+      </div>
     </div>
-    <div class="modal-body"><img id="mImg" src="" alt="Preview"></div>
+    <div class="modal-body" id="mBody"><img id="mImg" src="" alt="Preview"></div>
   </div>
 </div>
 
@@ -899,12 +858,26 @@
     });
   }
   function openModal(src, title) {
-    document.getElementById('mImg').src = src;
+    document.getElementById('mOpenExt').style.display = 'none';
+    const body = document.getElementById('mBody');
+    body.style.padding = '14px';
+    body.innerHTML = `<img src="${src}" alt="${title || 'Preview'}" style="max-width:100%;height:auto;border-radius:8px;">`;
     document.getElementById('mTitle').textContent = title || 'عرض العمل';
+    document.getElementById('modal').classList.add('show');
+  }
+  function openEmbed(url, title) {
+    const ext = document.getElementById('mOpenExt');
+    ext.href = url;
+    ext.style.display = 'inline-flex';
+    const body = document.getElementById('mBody');
+    body.style.padding = '0';
+    body.innerHTML = `<iframe src="${url}" title="${title || 'Preview'}" style="width:100%;height:80vh;border:none;background:#fff;display:block;"></iframe>`;
+    document.getElementById('mTitle').textContent = title || 'معاينة حية';
     document.getElementById('modal').classList.add('show');
   }
   function closeModal() {
     document.getElementById('modal').classList.remove('show');
+    document.getElementById('mBody').innerHTML = '';
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 </script>
