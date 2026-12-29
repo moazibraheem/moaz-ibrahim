@@ -1,0 +1,1773 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>متابع معسكر السيكاتري — Dr Smart 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070d19; --bg2:#0c1528; --card:#121d33; --card2:#1a2844; --chip:#0a1222;
+    --ink:#eef3fb; --mute:#8ea0bd; --line:#24355a;
+    --accent:#38bdf8; --violet:#a78bfa; --ok:#22c55e; --gold:#fde68a; --bad:#f87171;
+    --r:16px; --shadow:0 12px 28px -14px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+    font-family:"Tajawal","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.5;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(900px 520px at 95% -10%,rgba(56,189,248,.13),transparent 60%),
+               radial-gradient(800px 520px at -5% 15%,rgba(167,139,250,.11),transparent 60%);
+  }
+  button{font:inherit;color:inherit}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 14px 70px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+  /* ---------- Top bar (sticky, solid) ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .tb-inner{max-width:1120px;margin:0 auto;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+  .tb-title{font-weight:800;white-space:nowrap}
+  .tb-title small{display:block;color:var(--mute);font-weight:500;font-size:.74rem}
+  .tb-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mbar{display:grid;grid-template-columns:22px 1fr 44px;align-items:center;gap:6px;font-size:.8rem}
+  .mbar .track{height:8px;background:var(--chip);border-radius:9px;overflow:hidden}
+  .mbar i{display:block;height:100%;width:0;border-radius:9px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .mbar b{text-align:left;font-variant-numeric:tabular-nums}
+  .fw{background:linear-gradient(90deg,#0ea5e9,#38bdf8)}
+  .fs{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+  .fq{background:linear-gradient(90deg,#16a34a,#4ade80)}
+  .tb-cd{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;font-size:.86rem;white-space:nowrap}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:1fr 170px;gap:20px;align-items:center;
+    padding:24px;margin:18px 0 14px;border-color:transparent;
+    background:linear-gradient(135deg,#0c4a6e 0%,#1e3a8a 55%,#3b1f7a 100%);
+  }
+  .eyebrow{font-size:.86rem;color:#bae6fd;font-weight:700}
+  .hero h1{margin:6px 0 6px;font-size:1.6rem;font-weight:800;line-height:1.3}
+  .hero .sub{color:#dbeafe;font-size:.92rem;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chipok{background:rgba(15,23,42,.45);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:2px 10px;font-size:.8rem}
+  .chipok.on{background:rgba(34,197,94,.25);border-color:rgba(134,239,172,.6);color:#dcfce7}
+  .hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .hero-next{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+  .hn-card{background:rgba(15,23,42,.5);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .hn-card.w{border-top:3px solid #38bdf8}
+  .hn-card.s{border-top:3px solid #a78bfa}
+  .hn-card.q{border-top:3px solid #4ade80}
+  .hn-lbl{font-size:.76rem;color:#bae6fd;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .hn-card.s .hn-lbl{color:#ddd6fe}
+  .hn-card.q .hn-lbl{color:#bbf7d0}
+  .hn-title{font-size:.9rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hn-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+  .hn-btns .btn{padding:5px 10px;font-size:.8rem;border-radius:9px}
+  .hn-done{font-size:.84rem;color:#86efac;font-weight:700;padding:4px 0}
+  @media(max-width:760px){.hero-next{grid-template-columns:1fr}}
+  .ringbox{position:relative;width:170px;height:170px;justify-self:center}
+  .ringbox svg{width:100%;height:100%}
+  .rc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:800}
+  .rc b{font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums}
+  .rc small{display:block;font-size:.74rem;color:var(--mute);font-weight:600;margin-top:2px}
+
+  /* SVG rings */
+  .rt{fill:none;stroke:var(--chip);stroke-width:10}
+  .rp{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;
+      transform:rotate(-90deg);transform-origin:50% 50%;transform-box:view-box;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+
+  /* ---------- Buttons ---------- */
+  .btn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:8px 13px;border-radius:11px;
+       font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+       transition:transform .12s,border-color .2s,background .2s}
+  .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible,.tg:focus-visible,.lnk:focus-visible,.seg button:focus-visible,.node:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn.primary{background:var(--accent);color:#04121f;border-color:var(--accent);font-weight:800}
+  .btn.danger{color:#fecaca;border-color:#7f1d1d}
+  .btn.ghost{background:transparent}
+
+  /* ---------- KPIs ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .kpi{padding:16px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+  .kpi .ringbox{width:104px;height:104px}
+  .kpi.w .rp{stroke:#38bdf8}
+  .kpi.s .rp{stroke:#a78bfa}
+  .kpi.q .rp{stroke:#4ade80}
+  .kpi.t .rp{stroke:var(--gold)}
+  .kpi .rc b{font-size:1.25rem}
+  .kpi .lbl{font-size:.86rem;color:var(--mute);font-weight:700}
+  .kpi .gap{font-size:.78rem;min-height:1.3em}
+  .gap.ahead{color:#86efac}.gap.on{color:var(--gold)}.gap.behind{color:#fca5a5}
+  .status{padding:6px 14px;border-radius:99px;font-weight:800;font-size:.88rem;border:1px solid}
+  .st-ahead{background:rgba(34,197,94,.16);color:#86efac;border-color:var(--ok)}
+  .st-on{background:rgba(245,158,11,.16);color:var(--gold);border-color:#f59e0b}
+  .st-behind{background:rgba(239,68,68,.16);color:#fca5a5;border-color:#ef4444}
+
+  
+  /* ---------- Per-day category chips ---------- */
+  .dsub{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:5px}
+  .dchip{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--chip);border:1px solid var(--line);color:#cbd5e1;font-variant-numeric:tabular-nums}
+  .dchip.w.all{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.5);color:#bae6fd}
+  .dchip.s.all{background:rgba(167,139,250,.18);border-color:rgba(167,139,250,.5);color:#ddd6fe}
+  .dchip.q.all{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.5);color:#bbf7d0}
+  .dchip.tot{background:rgba(253,230,138,.1);border-color:rgba(253,230,138,.35);color:var(--gold)}
+  .meta .m-mcq{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.35);color:#bae6fd;direction:ltr;unicode-bidi:isolate}
+  .meta .m-wr{background:rgba(253,230,138,.1);border-color:rgba(253,230,138,.35);color:#fde68a}
+  .dchip.mcq{background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.3);color:#bae6fd;direction:ltr;unicode-bidi:isolate}
+  .dchip.wr{background:rgba(253,230,138,.09);border-color:rgba(253,230,138,.3);color:#fde68a}
+
+  .cbar{display:inline-block;width:48px;height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;vertical-align:middle}
+  .cbar i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .dchip.w .cbar i{background:linear-gradient(90deg,#0ea5e9,#38bdf8)}
+  .dchip.s .cbar i{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+  .dchip.q .cbar i{background:linear-gradient(90deg,#16a34a,#4ade80)}
+
+
+  /* ---------- Taken-so-far Pace Panel ---------- */
+  .pace{padding:16px 18px;margin-bottom:14px;border-color:rgba(56,189,248,.4);background:linear-gradient(135deg,rgba(12,74,110,.32),rgba(18,29,51,.96) 55%)}
+  .pace-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .pace-top h2{margin:0;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+  .pace-top small{color:#bae6fd;font-size:.82rem}
+  .pace-big{font-size:1.45rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .pace-overall{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}
+  .pace-overall i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ea5e9,#38bdf8,#4ade80);border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .pace-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pitem{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .pitem-h{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;font-weight:700;margin-bottom:6px;gap:6px}
+  .pitem-h b{font-variant-numeric:tabular-nums}
+  .pitem .track{height:8px;background:var(--chip);border-radius:99px;overflow:hidden}
+  .pitem i{display:block;height:100%;width:0;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .pitem small{display:block;color:var(--mute);font-size:.74rem;margin-top:5px;font-variant-numeric:tabular-nums}
+
+  .rem-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .rem-pill{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .rem-pill.v{border-color:rgba(56,189,248,.4);color:#bae6fd}
+  .rem-pill.p{border-color:rgba(167,139,250,.4);color:#ddd6fe}
+  .rem-pill.q{border-color:rgba(34,197,94,.4);color:#bbf7d0}
+  .rem-pill small{font-weight:500;color:var(--mute);font-size:.76rem}
+  @media(max-width:700px){.pace-grid{grid-template-columns:1fr}}
+
+  /* ---------- Cards sections ---------- */
+  .panel{padding:16px;margin-bottom:14px}
+  .panel-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .panel-h h2{margin:0;font-size:1.05rem}
+  .panel-h small{color:var(--mute)}
+  .legend{display:flex;gap:10px;font-size:.8rem;color:var(--mute);flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+
+  /* Daily chart */
+  .chart{display:flex;align-items:flex-end;gap:8px;overflow-x:auto;padding:6px 2px 0;border-bottom:1px dashed var(--line)}
+  .col{flex:1 0 58px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 4px;border-radius:10px;transition:background .2s}
+  .col:hover{background:rgba(56,189,248,.06)}
+  .sticks{display:flex;gap:4px;align-items:flex-end;height:170px;width:100%;justify-content:center}
+  .stick{width:12px;height:100%;background:var(--chip);border-radius:7px 7px 0 0;display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--line);border-bottom:0}
+  .stick i{display:block;width:100%;height:0;border-radius:6px 6px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+  .stick.w i{background:linear-gradient(#7dd3fc,#0ea5e9)}
+  .stick.s i{background:linear-gradient(#c4b5fd,#7c3aed)}
+  .stick.q i{background:linear-gradient(#86efac,#16a34a)}
+  .col .dl{font-size:.76rem;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .col.today .dl{color:var(--accent);font-weight:800}
+  .col.today{background:rgba(56,189,248,.07)}
+
+  /* Timeline */
+  .timeline{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px}
+  .node{flex:0 0 132px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;transition:transform .15s,border-color .2s}
+  .node-mini{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:6px;font-size:.66rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .node-mini span{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:#cbd5e1}
+  .node-mini span.all{background:rgba(34,197,94,.2);border-color:rgba(34,197,94,.5);color:#bbf7d0}
+  .node:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .node.today{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.16)}
+  .node .ringbox{width:58px;height:58px;margin:0 auto 6px}
+  .node .rc b{font-size:.92rem}
+  .node .rc{font-size:0}
+  .node b.nm{display:block;font-size:.84rem}
+  .node small{color:var(--mute);font-size:.72rem}
+  .node.done .rp{stroke:var(--ok)}
+
+  /* ---------- Toolbar / filters ---------- */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:4px 0 12px}
+  .seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:4px}
+  .seg button{border:0;background:transparent;color:var(--mute);padding:7px 12px;border-radius:10px;font-size:.88rem;cursor:pointer;transition:background .2s,color .2s}
+  .seg button:hover{color:var(--ink)}
+  .seg button.on{background:var(--accent);color:#04121f;font-weight:800;box-shadow:0 6px 16px -6px rgba(56,189,248,.6)}
+  .tools{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* ---------- Day sections ---------- */
+  .day{margin-bottom:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .day.today{border-color:var(--accent);box-shadow:0 0 0 4px rgba(56,189,248,.12),var(--shadow)}
+  .day-h{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;width:100%;padding:14px 16px;background:var(--card2);border:0;cursor:pointer;text-align:right}
+  .dtitle{font-size:1.04rem;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .dsub{font-size:.82rem;color:var(--mute);margin-top:2px}
+  .badge-today{background:var(--accent);color:#04121f;font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:99px}
+  .day-meter{display:flex;align-items:center;gap:10px;min-width:210px}
+  .day-meter .track{flex:1;height:10px;background:var(--chip);border-radius:99px;overflow:hidden}
+  .day-meter .fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#4ade80);border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .dpct{font-weight:800;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+  .chev{display:inline-block;transition:transform .25s;color:var(--mute)}
+  .day.collapsed .chev{transform:rotate(-90deg)}
+  .day-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;padding:12px}
+  .day.collapsed .day-body{display:none}
+
+  /* ---------- Item cards ---------- */
+  .item{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;
+        transition:border-color .3s,background .3s}
+  .item:hover{border-color:#3a5a8c}
+  .item.done{border-color:rgba(34,197,94,.55);background:linear-gradient(180deg,rgba(34,197,94,.13),var(--bg2) 70%)}
+  .item.spot{animation:spot 1.8s ease 1}
+  .item.flash{animation:flash .7s ease}
+  @keyframes spot{0%{box-shadow:0 0 0 0 rgba(56,189,248,.75)}75%{box-shadow:0 0 0 16px rgba(56,189,248,0)}100%{box-shadow:none}}
+  @keyframes flash{0%{transform:scale(.97)}50%{transform:scale(1.015)}100%{transform:scale(1)}}
+  .it-top{display:flex;gap:10px;align-items:flex-start}
+  .it-top h3{margin:0;font-size:1rem;font-weight:700;line-height:1.35;flex:1}
+  .num{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:8px;background:var(--chip);border:1px solid var(--line);font-size:.76rem;color:var(--mute);font-weight:800;flex:0 0 auto}
+  .done-mark{display:none;font-size:.76rem;font-weight:800;color:#86efac;background:rgba(34,197,94,.15);padding:2px 8px;border-radius:99px;white-space:nowrap}
+  .item.done .done-mark{display:inline-block}
+  .tags{display:flex;gap:5px;flex-wrap:wrap}
+  .tag{font-size:.72rem;padding:2px 9px;border-radius:99px;font-weight:700}
+  .tag.easy{background:#14532d;color:#bbf7d0}
+  .tag.med{background:#1e3a8a;color:#bfdbfe}
+  .tag.hard{background:#7f1d1d;color:#fecaca}
+  .tag.vip{background:#78350f;color:#fde68a}
+  .tag.prac{background:#4c1d95;color:#ddd6fe}
+  .tag.new{background:#065f46;color:#a7f3d0}
+  .tag.soon{background:#334155;color:#cbd5e1}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;font-size:.78rem;color:#c8d3e6}
+  .meta span{background:var(--chip);border:1px solid var(--line);border-radius:7px;padding:1px 8px}
+  .file{font-family:Consolas,ui-monospace,monospace;font-size:.74rem;color:var(--mute);direction:ltr;text-align:left;word-break:break-all}
+
+  /* Toggles */
+  .togs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tg{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:13px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.84rem;transition:background .25s,border-color .25s,transform .12s}
+  .tg:hover{border-color:var(--accent)}
+  .tg:active{transform:scale(.96)}
+  .tg .ck{width:28px;height:28px;border-radius:50%;border:2px solid #4b5f80;display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s}
+  .tg .ck svg{width:17px;height:17px;overflow:visible}
+  .tg .ck path{fill:none;stroke:#04121f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .45s cubic-bezier(.2,.8,.2,1)}
+  .tg[aria-pressed="true"]{background:rgba(34,197,94,.15);border-color:var(--ok)}
+  .tg[aria-pressed="true"] .ck{background:var(--ok);border-color:var(--ok);transform:scale(1.08)}
+  .tg[aria-pressed="true"] .ck path{stroke-dashoffset:0}
+  .tg.pop{animation:pop .45s ease}
+  @keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+  .it-prog{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--mute)}
+  .it-prog .track{flex:1;height:6px;background:var(--chip);border-radius:99px;overflow:hidden}
+  .it-prog .fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#4ade80);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .it-prog b{font-variant-numeric:tabular-nums;color:var(--ink)}
+
+    /* ---------- Clean Popup Buttons ---------- */
+  .lnk.act-study{background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.4);color:#ddd6fe}
+  .lnk.act-quiz{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.4);color:#bbf7d0}
+  .info-box{background:var(--bg2);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:.92rem;color:#e2e8f0;line-height:1.65}
+  .info-box.quiz{border-inline-start-color:var(--ok)}
+  .info-box.study{border-inline-start-color:var(--violet)}
+  .info-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+  /* Links */
+  .links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .lnk{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);text-decoration:none;cursor:pointer;transition:border-color .2s}
+  .lnk:hover{border-color:var(--accent)}
+  .lnk.empty{color:var(--mute);border-style:dashed;background:transparent}
+  .lnk.ico{padding:5px 9px}
+
+  .empty-state{padding:34px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:var(--r);background:var(--card)}
+
+  /* ---------- Modal ---------- */
+  .modal{position:fixed;inset:0;background:rgba(2,6,23,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:14px}
+  .modal.open{display:flex;animation:fade .2s ease}
+  .sheet{width:min(540px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);animation:up .25s ease}
+  .sheet h3{margin:0 0 4px;font-size:1.1rem}
+  .sheet .desc{color:var(--mute);font-size:.84rem;margin-bottom:12px}
+  .field{margin:12px 0}
+  .field label{display:block;font-size:.86rem;color:var(--mute);margin-bottom:5px;font-weight:700}
+  .field input{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit;font-size:.9rem;direction:ltr;text-align:left}
+  .field input:focus{outline:2px solid var(--accent);border-color:transparent}
+  .field .hint{font-size:.74rem;color:var(--mute);margin-top:4px}
+  .sheet-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+  .sheet .btn.primary{margin-inline-start:auto}
+
+  /* Toast */
+  .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,24px);background:#0f172a;border:1px solid var(--accent);color:var(--ink);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;font-weight:700;font-size:.92rem;z-index:200;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:150}
+
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:860px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:760px){
+    .tb-inner{grid-template-columns:1fr auto;padding:9px 12px}
+    .tb-bars{grid-column:1/-1;order:3}
+    .hero{grid-template-columns:1fr;padding:20px}
+    .ringbox{margin:4px auto 0}
+    .day-body{grid-template-columns:1fr}
+    .day-meter{min-width:0}
+    .togs{grid-template-columns:1fr 1fr 1fr}
+  }
+  @media(max-width:460px){
+    .tb-title small{display:none}
+    .tb-cd{font-size:.78rem;padding:5px 10px}
+    .tg{font-size:.76rem}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- Backlog Top Banner (مراكم كام يوم؟) ---------- */
+  .bl-banner{
+    background:linear-gradient(135deg,#1e293b,#0f172a);border:1.5px solid var(--accent);border-radius:var(--r);
+    padding:16px 18px;margin:12px 0 10px;box-shadow:var(--shadow);
+  }
+  .bl-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .bl-top h2{margin:0;font-size:1.18rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .bl-rest{background:rgba(34,197,94,.18);border:1px solid rgba(74,222,128,.55);color:#bbf7d0;font-size:.8rem;font-weight:800;padding:4px 12px;border-radius:99px}
+  .bl-main{font-size:1.05rem;font-weight:800;padding:6px 14px;border-radius:99px;background:rgba(248,113,113,.18);border:1px solid rgba(248,113,113,.5);color:#fecaca}
+  .bl-main.ok{background:rgba(34,197,94,.18);border-color:rgba(74,222,128,.55);color:#bbf7d0}
+  .bl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .bl-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+  .bl-card.w{border-top:3px solid #38bdf8}
+  .bl-card.s{border-top:3px solid #a78bfa}
+  .bl-card.q{border-top:3px solid #4ade80}
+  .bl-card .bl-h{display:flex;justify-content:space-between;font-size:.86rem;font-weight:700;color:#dbeafe}
+  .bl-card .bl-val{font-size:1.05rem;font-weight:800;color:#fde68a}
+  .bl-card .bl-val.ok{color:#86efac}
+  .bl-card small{font-size:.76rem;color:var(--mute)}
+  .badge-rest{background:rgba(34,197,94,.22);color:#bbf7d0;border:1px solid rgba(74,222,128,.5);font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:99px}
+  @media(max-width:760px){.bl-grid{grid-template-columns:1fr}}
+
+  /* ---------- Camp Switcher Tabs (بوابات المعسكرات) ---------- */
+  .camp-tabs{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 6px;
+  }
+  .ctab{
+    appearance:none;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;cursor:pointer;text-align:right;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    transition:border-color .2s,background .2s,transform .12s;
+  }
+  .ctab:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .ctab.on{background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(167,139,250,.14));border-color:var(--accent);box-shadow:0 0 0 2px rgba(56,189,248,.22)}
+  .ctab b{display:block;font-size:.98rem;font-weight:800;color:var(--ink)}
+  .ctab small{display:block;font-size:.76rem;color:var(--mute);margin-top:2px}
+  .ctab .cpct{font-size:.86rem;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--chip);border:1px solid var(--line);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ctab.on .cpct{background:rgba(56,189,248,.2);border-color:rgba(56,189,248,.5);color:#e0f2fe}
+  @media(max-width:760px){.camp-tabs{grid-template-columns:1fr}}
+
+  /* ---------- Clean Simple Checklist Panes (Community & Quality) ---------- */
+  .mcamp-hero{padding:18px 22px;margin:12px 0 10px;border-radius:var(--r);border:1px solid rgba(255,255,255,.12);
+    background:linear-gradient(135deg,#0f3d56 0%,#1d3461 55%,#2e1f5e 100%);display:flex;justify-content:space-between;gap:16px;align-items:center}
+  .mcamp-hero.qual{background:linear-gradient(135deg,#134e4a 0%,#1e3a5f 55%,#3b1f7a 100%)}
+  .mcamp-hero h1{margin:0 0 2px;font-size:1.35rem;font-weight:800}
+  .mcamp-hero p{margin:0;color:#dbeafe;font-size:.86rem}
+  .mcamp-stat{text-align:center;min-width:92px;background:rgba(15,23,42,.45);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 14px}
+  .mcamp-stat b{display:block;font-size:1.45rem;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+  .mcamp-stat small{display:block;font-size:.72rem;color:#cbd5e1;margin-top:2px}
+  .sbar{height:8px;background:var(--chip);border-radius:9px;overflow:hidden;margin:0 0 12px;border:1px solid var(--line)}
+  .sbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#4ade80);border-radius:9px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+  .slist{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  .srow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);transition:background .2s}
+  .srow:last-child{border-bottom:0}
+  .srow:hover{background:rgba(56,189,248,.05)}
+  .srow.done{background:rgba(34,197,94,.08)}
+  .srow.done .stitle{text-decoration:line-through;color:#86efac}
+  .sck{appearance:none;width:30px;height:30px;border-radius:50%;border:2px solid #4b5f80;background:var(--bg2);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,border-color .2s}
+  .sck svg{width:17px;height:17px}
+  .sck path{fill:none;stroke:#04121f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .3s}
+  .sck[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}
+  .sck[aria-pressed="true"] path{stroke-dashoffset:0}
+  .smeta{min-width:0}
+  .stitle{font-size:.98rem;font-weight:700;color:var(--ink)}
+  .ssub{font-size:.8rem;color:var(--mute);margin-top:2px}
+  .sopen{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;border:1px solid var(--accent);background:rgba(56,189,248,.14);color:#e0f2fe;font-size:.86rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .12s}
+  .sopen:hover{background:var(--accent);color:#04121f;transform:translateY(-1px)}
+  .sopen.ext{border-color:var(--line);background:var(--card2);color:var(--ink)}
+  .mcamp-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+  @media(max-width:600px){
+    .srow{grid-template-columns:auto 1fr;gap:10px}
+    .sopen{grid-column:1/-1;justify-content:center}
+    .mcamp-hero{flex-direction:column;align-items:stretch}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="tb-inner">
+    <div class="tb-title">🩺 معسكر السيكاتري<small>Dr Smart 2027 · الموزون</small></div>
+    <div class="tb-bars">
+      <div class="mbar"><span>🎧</span><div class="track"><i class="fw" id="tbW"></i></div><b id="tbWv">0%</b></div>
+      <div class="mbar"><span>📖</span><div class="track"><i class="fs" id="tbS"></i></div><b id="tbSv">0%</b></div>
+      <div class="mbar"><span>✅</span><div class="track"><i class="fq" id="tbQ"></i></div><b id="tbQv">0%</b></div>
+    </div>
+    <div class="tb-cd" id="tbCd">—</div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- Camp Switcher Tabs (بوابات المعسكرات) -->
+  <div class="camp-tabs" role="tablist" aria-label="بوابات المواد">
+    <button class="ctab on" role="tab" aria-selected="true" data-camp="psych" id="tabPsych">
+      <div><b>🧠 السيكاتري</b><small>Psychiatry · 80% من امتحان 4/1 (10:00)</small></div>
+      <span class="cpct" id="tabPsychPct">0%</span>
+    </button>
+    <button class="ctab" role="tab" aria-selected="false" data-camp="comm" id="tabComm">
+      <div><b>👥 الكوميونيتي</b><small>Community · 20% من امتحان 4/1 (10:00)</small></div>
+      <span class="cpct" id="tabCommPct">0%</span>
+    </button>
+    <button class="ctab" role="tab" aria-selected="false" data-camp="qual" id="tabQual">
+      <div><b>✅ الكواليتي</b><small>Quality in HE · Elective 3 · 4/1 (12:30)</small></div>
+      <span class="cpct" id="tabQualPct">0%</span>
+    </button>
+  </div>
+
+  <div id="pane-psych">
+
+  <!-- Top Backlog Banner: مراكم كام يوم؟ (حساب لحد نهاية المنهج فقط بأوزان أيام متساوية) -->
+  <section class="bl-banner" id="blBanner" aria-live="polite">
+    <div class="bl-top">
+      <h2>📌 أنت مراكم كام يوم؟ <span class="bl-rest" id="blRestBadge" hidden>🌴 النهاردة إجازة في المعسكر</span></h2>
+      <div class="bl-main" id="blMain">—</div>
+    </div>
+    <div class="bl-grid">
+      <div class="bl-card w">
+        <div class="bl-h"><span>🎧 الفيديوهات</span><b id="blWp">0% من المنهج</b></div>
+        <div class="bl-val" id="blWd">—</div>
+        <small id="blWs">أوزان متساوية لحد نهاية المنهج</small>
+      </div>
+      <div class="bl-card s">
+        <div class="bl-h"><span>📖 المذاكرة</span><b id="blSp">0% من المنهج</b></div>
+        <div class="bl-val" id="blSd">—</div>
+        <small id="blSs">أوزان متساوية لحد نهاية المنهج</small>
+      </div>
+      <div class="bl-card q">
+        <div class="bl-h"><span>✅ الكويزات / الحل</span><b id="blQp">0% من المنهج</b></div>
+        <div class="bl-val" id="blQd">—</div>
+        <small id="blQs">أوزان متساوية لحد نهاية المنهج</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero: مكانك الحالي -->
+  <section class="hero card" aria-live="polite">
+    <div>
+      <div class="eyebrow" id="heroEyebrow">—</div>
+      <h1 id="heroTitle">جاري التحميل…</h1>
+      <div class="sub" id="heroSub"></div>
+      <div class="hero-actions" id="heroActions"></div>
+    </div>
+    <div class="ringbox">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="rt" cx="50" cy="50" r="42"/>
+        <circle class="rp" id="heroRing" pathLength="100" cx="50" cy="50" r="42"/>
+      </svg>
+      <div class="rc"><div><b id="heroPct">0%</b><small>من المعسكر كله</small></div></div>
+    </div>
+  </section>
+
+    <!-- Taken-so-far Indicator -->
+  <section class="card pace" aria-live="polite">
+    <div class="pace-top">
+      <div>
+        <h2>📍 أنت فين دلوقتي؟ <small id="paceMeta">(من اللي اتاخد لحد النهاردة)</small></h2>
+      </div>
+      <div class="pace-big" id="paceAvg">0%</div>
+    </div>
+    <div class="pace-overall"><i id="paceOverallBar"></i></div>
+    <div class="pace-grid">
+      <div class="pitem">
+        <div class="pitem-h"><span>🎧 الفيديوهات</span><b id="paceWp">0%</b></div>
+        <div class="track"><i class="fw" id="paceWb"></i></div>
+        <small id="paceWc">0/0 محاضرة</small>
+      </div>
+      <div class="pitem">
+        <div class="pitem-h"><span>📖 المذاكرة</span><b id="paceSp">0%</b></div>
+        <div class="track"><i class="fs" id="paceSb"></i></div>
+        <small id="paceSc">0/0 محاضرة</small>
+      </div>
+      <div class="pitem">
+        <div class="pitem-h"><span>✅ الكويزات/الحل</span><b id="paceQp">0%</b></div>
+        <div class="track"><i class="fq" id="paceQb"></i></div>
+        <small id="paceQc">0/0 محاضرة</small>
+      </div>
+    </div>
+    <div class="rem-strip" id="remStrip">
+      <div class="rem-pill v">⏳ متبقي سماع (لحد النهاردة): <b id="remVid">—</b> <small id="remVidSub"></small></div>
+      <div class="rem-pill p">📄 متبقي صفحات (لحد النهاردة): <b id="remPg">—</b> <small id="remPgSub"></small></div>
+      <div class="rem-pill q">❓ متبقي أسئلة (لحد النهاردة): <b id="remQ">—</b> <small id="remQSub"></small></div>
+      <div class="rem-pill" style="border-color:rgba(253,230,138,.4);color:var(--gold)">📚 كل ملفات الأسئلة: <b>776 سؤال</b> <small>(603 MCQ + 114 ريتن نظري + 47 محطة عملي [169 بند] + 12 ريتن إضافي)</small></div>
+    </div>
+  </section>
+
+<!-- KPIs -->
+  <section class="kpis">
+    <div class="card kpi w">
+      <div class="ringbox"><svg viewBox="0 0 100 100"><circle class="rt" cx="50" cy="50" r="42"/><circle class="rp" id="rW" pathLength="100" cx="50" cy="50" r="42"/></svg><div class="rc"><b id="kW">0%</b></div></div>
+      <div class="lbl">🎧 السماع</div><div class="gap" id="gW"></div>
+    </div>
+    <div class="card kpi s">
+      <div class="ringbox"><svg viewBox="0 0 100 100"><circle class="rt" cx="50" cy="50" r="42"/><circle class="rp" id="rS" pathLength="100" cx="50" cy="50" r="42"/></svg><div class="rc"><b id="kS">0%</b></div></div>
+      <div class="lbl">📖 المذاكرة</div><div class="gap" id="gS"></div>
+    </div>
+    <div class="card kpi q">
+      <div class="ringbox"><svg viewBox="0 0 100 100"><circle class="rt" cx="50" cy="50" r="42"/><circle class="rp" id="rQ" pathLength="100" cx="50" cy="50" r="42"/></svg><div class="rc"><b id="kQ">0%</b></div></div>
+      <div class="lbl">✅ الحل</div><div class="gap" id="gQ"></div>
+    </div>
+    <div class="card kpi t">
+      <div class="ringbox"><svg viewBox="0 0 100 100"><circle class="rt" cx="50" cy="50" r="42"/><circle class="rp" id="rT" pathLength="100" cx="50" cy="50" r="42"/></svg><div class="rc"><b id="kT">0%</b></div></div>
+      <div class="lbl">🎯 المستهدف لحد النهاردة</div>
+      <div class="status" id="statusPill">—</div>
+    </div>
+  </section>
+
+  <!-- Daily chart -->
+  <section class="card panel">
+    <div class="panel-h">
+      <h2>📊 الإنجاز اليومي</h2>
+      <div class="legend">
+        <span><i style="background:#38bdf8"></i>سماع</span>
+        <span><i style="background:#a78bfa"></i>مذاكرة</span>
+        <span><i style="background:#4ade80"></i>حل</span>
+        <small>· اضغط على أي يوم عشان تروحله</small>
+      </div>
+    </div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="card panel">
+    <div class="panel-h"><h2>🗺️ خط الزمن</h2><small>كل دايرة = نسبة اليوم</small></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="فلترة">
+      <button data-f="all" class="on">الكل</button>
+      <button data-f="today">تقرير النهاردة</button>
+      <button data-f="d13">الأيام 1–3</button>
+      <button data-f="todo">اللي لسه</button>
+      <button data-f="done">المكتمل</button>
+    </div>
+    <div class="tools">
+      <span class="btn ghost" id="saveBadge" style="pointer-events:none;font-size:.78rem;color:#86efac;opacity:.75">💾 الحفظ مفعّل</span>
+      <button class="btn ghost" id="btnSettings">⚙ المجلدات</button>
+      <button class="btn ghost" id="btnImport">⬆ استيراد</button>
+      <button class="btn ghost" id="btnExport">⬇ تصدير</button>
+      <button class="btn danger" id="btnReset">تصفير</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
+
+  <main id="days"></main>
+  </div><!-- /#pane-psych -->
+
+  <div id="pane-comm" hidden></div>
+  <div id="pane-qual" hidden></div>
+</div>
+
+<!-- Editor modal (مكان الملفات) -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+  <div class="sheet">
+    <h3 id="mdTitle">—</h3>
+    <div class="desc" id="mdDesc"></div>
+
+    <div id="mdItem" hidden>
+      <div class="field"><label for="inLec">🎬 مكان الفيديو (مسار كامل أو لينك file:///)</label><input id="inLec" dir="ltr" placeholder="E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/..."></div>
+      <div class="hint" style="color:var(--mute);font-size:.76rem">تعديلك بيتحفظ على جهازك ويشتغل فوق المسار الافتراضي.</div>
+    </div>
+
+    <div id="mdInfoBody" hidden></div>
+
+    <div id="mdGlobal" hidden>
+      <div class="field"><label for="inFileFolder">📁 فولدر المحاضرات والملفات الأساسي</label><input id="inFileFolder" dir="ltr" placeholder="C:/Users/Name/Desktop/Dr Smart"></div>
+      <div class="hint" style="color:var(--mute);font-size:.76rem">الملف بياخد اسمه من الجدول ويتركّب على الفولدر ده تلقائيًا.</div>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn ghost" id="mdClear" hidden>🗑 امسح المكان</button>
+      <button class="btn ghost" id="mdCancel">إلغاء</button>
+      <button class="btn primary" id="mdSave">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   أماكن الملفات — الأداة بتحط هنا
+   DEFAULT_PATHS.fileFolder: فولدر ملفات المحاضرات (.acr/.pdf) على الجهاز
+   كل محاضرة في DATA ليها loc = { lec, file, sol } تقدر تحط فيها:
+     - مسار كامل:  'C:/Users/Name/Desktop/Dr Smart/05 - Day 2 - Pain.mp4'
+     - أو لينك:    'file:///C:/Users/Name/Desktop/Dr Smart/05.mp4'
+   لو فاضي، الكود بيستخدم الفولدر الأساسي (للملف فقط) أو المكان اللي المستخدم حطه بنفسه.
+   ===================================================================== */
+const DEFAULT_PATHS = { fileFolder: 'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp' };
+
+const KEY      = 'drsmart_psych_camp_2027_v4';
+const UI_KEY   = 'drsmart_psych_ui_v4';
+const LINK_KEY = 'drsmart_psych_links_v4';
+const PATH_KEY = 'drsmart_psych_paths_v4';
+const OLD_KEYS = ['drsmart_psych_camp_2027_v3', 'drsmart_psych_camp_2027_v2', 'drsmart_psych_camp_2027_v1'];
+
+const CAMP_START = '2026-12-24';
+const EXAM_DATE  = '2027-01-04';
+const REST_DATES = new Set(['2026-12-28']); // الاثنين 28/12 — فاضي بدون تقارير / إجازة
+const REV_DATES  = new Set(['2027-01-03', 'TBD']); // المراجعة النهائية + المعلّق خارج حساب التراكم اليومي
+
+// w = وزن الصعوبة/الأهمية (1=سهل، 2=متوسط، 3=صعب/VIP)
+const DATA = [
+  { date:'2026-12-24', day:'اليوم 1 — الخميس 24/12', d13:true, items:[
+    { id:'01', t:'Sensation, Perception & Attention', f:'01 - Day 1 - Sensation, Perception & Attention.acr', dur:'≈35 د (التقرير)', pages:'ملف .acr · 43.4 MB', diff:'easy', w:1, tags:[], durMin:35, durEst:false, pg:6, mcq:12, wr:3, qn:15, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/01 - Day 1 - Sensation, Perception & Attention.acr' } },
+    { id:'02', t:'Thinking & Memory', f:'02 - Day 1 - Thinking & Memory.acr', dur:'≈35 د (التقرير)', pages:'ملف .acr · 50.1 MB', diff:'hard', w:3, tags:['vip'], durMin:35, durEst:false, pg:8, mcq:35, wr:9, qn:44, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/02 - Day 1 - Thinking & Memory.acr' } },
+    { id:'03', t:'Personality', f:'03 - Day 1 - Personality.acr', dur:'75 د (التقرير)', pages:'6 صفحات', diff:'hard', w:3, tags:['vip'], durMin:75, durEst:false, pg:5, mcq:18, wr:6, qn:24, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/03 - Day 1 - Personality.acr' } },
+    { id:'04', t:'Human Sexuality', f:'04 - Day 1 - Human Sexuality.acr', dur:'غير محدد (.acr)', pages:'60.3 MB', diff:'med', w:2, tags:[], durMin:45, durEst:true, pg:9, mcq:11, wr:2, qn:13, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/04 - Day 1 - Human Sexuality.acr' } },
+  ]},
+  { date:'2026-12-25', day:'اليوم 2 — الجمعة 25/12', d13:true, items:[
+    { id:'05', t:'Pain (Practical)', f:'05 - Day 2 - Pain (Practical).mp4', dur:'63 د (ffprobe)', pages:'10 ص (Pain_2027)', diff:'med', w:2, tags:['prac'], durMin:63, durEst:false, pg:10, mcq:8, wr:4, qn:12, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/05 - Day 2 - Pain (Practical).mp4' } },
+    { id:'06', t:'Nature of Psychology 2027', f:'06 - Day 2 - Nature of Psychology 2027 (NEW).acr', dur:'غير محدد (.acr)', pages:'4 صفحات (جديد)', diff:'easy', w:1, tags:['new'], durMin:25, durEst:true, pg:5, mcq:26, wr:8, qn:34, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/06 - Day 2 - Nature of Psychology 2027 (NEW).acr' } },
+    { id:'07', t:'Learning Theories', f:'07 - Day 2 - Learning Theories.acr', dur:'غير محدد (.acr)', pages:'صفحتان (التقرير)', diff:'easy', w:1, tags:[], durMin:25, durEst:true, pg:5, mcq:11, wr:5, qn:16, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/07 - Day 2 - Learning Theories.acr' } },
+    { id:'08', t:'Social Behavior', f:'08 - Day 2 - Social Behavior.acr', dur:'<15 د (التقرير)', pages:'15.7 MB', diff:'easy', w:1, tags:[], durMin:15, durEst:false, pg:3, mcq:10, wr:2, qn:12, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/08 - Day 2 - Social Behavior.acr' } },
+  ]},
+  { date:'2026-12-26', day:'اليوم 3 — السبت 26/12', d13:true, items:[
+    { id:'09', t:'Aging, Death & Bereavement', f:'09 - Day 3 - Aging, Death & Bereavement.acr', dur:'غير محدد (.acr)', pages:'70.7 MB', diff:'hard', w:3, tags:['vip'], durMin:50, durEst:true, pg:10, mcq:18, wr:7, qn:25, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/09 - Day 3 - Aging, Death & Bereavement.acr' } },
+    { id:'10', t:'Family, Culture & Illnesses', f:'10 - Day 3 - Family, Culture & Illnesses.mp4', dur:'25 د (ffprobe)', pages:'ملف mp4 · 51.0 MB', diff:'easy', w:1, tags:[], durMin:25, durEst:false, pg:5, mcq:3, wr:0, qn:3, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/10 - Day 3 - Family, Culture & Illnesses.mp4' } },
+    { id:'11', t:'Biopsychosocial Interactions', f:'11 - Day 3 - Biopsychosocial Interactions.acr', dur:'غير محدد (.acr)', pages:'17.4 MB', diff:'easy', w:1, tags:[], durMin:10, durEst:true, pg:2, mcq:3, wr:0, qn:3, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/11 - Day 3 - Biopsychosocial Interactions.acr' } },
+    { id:'12', t:'Aggression (Theory)', f:'12 - Day 3 - Aggression (Theory).acr', dur:'غير محدد (.acr)', pages:'24.2 MB', diff:'med', w:2, tags:[], durMin:40, durEst:true, pg:8, mcq:11, wr:4, qn:15, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/12 - Day 3 - Aggression (Theory).acr' } },
+  ]},
+  { date:'2026-12-27', day:'اليوم 4 — الأحد 27/12', d13:false, items:[
+    { id:'13', t:'Aggression (Practical)', f:'13 - Day 4 - Aggression (Practical).acr', dur:'50 د (التقرير — آخر 10 د حل)', pages:'10 ص · 76.6 MB', diff:'med', w:2, tags:['prac'], durMin:50, durEst:false, pg:12, mcq:7, wr:6, qn:13, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/13 - Day 4 - Aggression (Practical).acr' } },
+    { id:'16', t:'Community 1', f:'14 - Day 4 - Community 1.mp4', dur:'47 د (ffprobe)', pages:'ملف mp4 · 13.0 MB · 8 ص أسئلة', diff:'med', w:2, tags:['new'], durMin:47, durEst:false, pg:8, mcq:8, wr:0, qn:8, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/14 - Day 4 - Community 1.mp4' } },
+    { id:'24', t:'Sleep (مراجعة نظري)', f:'Sleep.acr (في فولدر Dr Smart)', dur:'غير محدد (.acr)', pages:'4 صفحات', diff:'easy', w:1, tags:[], durMin:85, durEst:true, pg:17, mcq:17, wr:3, qn:20, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Sleep.acr' } },
+  ]},
+  { date:'2026-12-28', day:'اليوم 5 — الاثنين 28/12', d13:false, items:[] },
+  { date:'2026-12-29', day:'اليوم 6 — الثلاثاء 29/12 (تقرير اليوم · كويز عملي 9 م)', d13:false, items:[
+    { id:'19', t:'Substance Abuse (Practical)', f:'Dr Smart #84 (نزل 29/12) · Practical2027 — Sec 4', dur:'نزل على القناة', pages:'12 صفحة', diff:'med', w:2, tags:['prac','new'], durMin:77, durEst:true, pg:17, mcq:8, wr:5, qn:13, loc:{ lec:'https://t.me/c/5855247175/84' } },
+    { id:'15', t:'Assessment (Practical — 3 سكاشن في بعض)', f:'Dr Smart #85 (نزل 29/12) · Practical2027 — Sec 5', dur:'نزل على القناة', pages:'18 صفحة', diff:'hard', w:3, tags:['prac','new'], durMin:104, durEst:true, pg:23, mcq:7, wr:7, qn:14, loc:{ lec:'https://t.me/c/5855247175/85' } },
+  ]},
+  { date:'TBD', day:'⏳ معلّق — لسه ما نزلش ليهم تقرير رسمي', d13:false, items:[
+    { id:'14', t:'Developmental Psychology (Practical)', f:'Practical2027.pdf — Sec 6', dur:'معلّق', pages:'24 صفحة', diff:'hard', w:3, tags:['prac','soon'], durMin:108, durEst:true, pg:24, mcq:7, wr:6, qn:13, loc:{} },
+    { id:'17', t:'Personality (Practical)', f:'Practical2027.pdf — Sec 7', dur:'معلّق', pages:'16 صفحة', diff:'med', w:2, tags:['prac','soon'], durMin:54, durEst:true, pg:12, mcq:11, wr:9, qn:20, loc:{} },
+    { id:'18', t:'DPR (Practical)', f:'Practical2027.pdf — Sec 2', dur:'معلّق (≈60 د)', pages:'12 صفحة', diff:'hard', w:3, tags:['prac','soon'], durMin:60, durEst:false, pg:15, mcq:8, wr:5, qn:13, loc:{} },
+    { id:'20', t:'Research (Practical)', f:'Practical2027.pdf — Sec 8', dur:'معلّق', pages:'17 صفحة', diff:'med', w:2, tags:['prac','soon'], durMin:77, durEst:true, pg:17, mcq:0, wr:5, qn:5, loc:{} },
+    { id:'21', t:'Substance Abuse (Theory)', f:'حسب نزول الشرح', dur:'معلّق', pages:'—', diff:'med', w:2, tags:['soon'], durMin:120, durEst:true, pg:24, mcq:0, wr:0, qn:0, loc:{} },
+    { id:'22', t:'Motivation', f:'Motivation.acr (في فولدر Dr Smart)', dur:'معلّق (.acr)', pages:'39.6 MB', diff:'med', w:2, tags:['soon'], durMin:30, durEst:true, pg:6, mcq:11, wr:3, qn:14, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/Motivation.acr' } },
+    { id:'23', t:'Community 2', f:'كتاب القسم', dur:'معلّق', pages:'—', diff:'med', w:2, tags:['soon'], durMin:0, durEst:true, pg:0, mcq:0, wr:0, qn:0, loc:{} },
+    { id:'25', t:'Emotions & Language', f:'14-Emotions & Language.acr (في فولدر Dr Smart)', dur:'معلّق (.acr)', pages:'77.4 MB', diff:'med', w:2, tags:['soon'], durMin:70, durEst:true, pg:14, mcq:36, wr:6, qn:42, loc:{ lec:'E:/01_Study/Semester 3/Phsychatry/Dr Smart/14-Emotions & Language.acr' } },
+    { id:'26', t:'DPR (Theory)', f:'حسب المنهج المحدّث', dur:'معلّق', pages:'—', diff:'med', w:2, tags:['soon'], durMin:45, durEst:true, pg:9, mcq:12, wr:5, qn:17, loc:{} },
+  ]},
+  { date:'2027-01-03', day:'المراجعة النهائية — 1/1 إلى 3/1 (الامتحان 4/1)', d13:false, items:[
+    { id:'27', t:'Crash Course Theory 1 (الجمعة 1/1)', f:'مراجعة نظري 1', dur:'مراجعة', pages:'—', diff:'hard', w:3, tags:['vip'], durMin:0, durEst:false, pg:0, mcq:0, wr:0, qn:0, loc:{} },
+    { id:'28', t:'Crash Course Theory 2 + Community Practical (السبت 2/1)', f:'مراجعة نظري 2 + عملي كوميونتي', dur:'مراجعة', pages:'—', diff:'hard', w:3, tags:['vip','prac'], durMin:0, durEst:false, pg:0, mcq:0, wr:0, qn:0, loc:{} },
+    { id:'29', t:'Pre-Exam (الأحد 3/1)', f:'حل الأسئلة الزيادة (208 سؤال تفاعلي + 12 عملي)', dur:'حل شامل', pages:'35 صفحة أسئلة', diff:'hard', w:3, tags:['vip'], durMin:0, durEst:false, pg:0, mcq:196, wr:12, qn:208, loc:{} },
+  ]},
+];
+
+const DIFF_LBL = { easy:'سهل', med:'متوسط', hard:'صعب/تقيل' };
+const TAG_LBL  = { vip:'VIP', prac:'عملي', new:'جديد 2027', soon:'قادم' };
+
+const STUDY_QUIZ = {"01": {"study": "النظري (171 ص): ص 41–46", "quiz": "Theory-MCQ: ص 15–16 (Q100–Q111) · Written: ص 2", "extra": ["Dr_Smart_Extra_Quiz.html#sec-sens", "كويز إضافي (11)"]}, "02": {"study": "النظري (171 ص): Thinking ص 57–60 · Memory ص 61–64", "quiz": "Theory-MCQ: ص 17–21 (Q112–Q146) · Written: ص 3", "extra": ["Dr_Smart_Extra_Quiz.html#sec-think", "كويز إضافي (8 + Written)"]}, "03": {"study": "النظري (171 ص): ص 134–138", "quiz": "Theory-MCQ: ص 33–35 (Q222–Q239) · Written: ص 4", "extra": ["Dr_Smart_Extra_Quiz.html#sec-pers", "كويز إضافي (15)"]}, "04": {"study": "النظري (171 ص): ص 147–155", "quiz": "Theory-MCQ: ص 37–38 (Q251–Q261) · Written: ص 4", "extra": ["Dr_Smart_Extra_Quiz.html#sec-sex", "كويز إضافي (15)"]}, "05": {"study": "العملي (89 ص): ص 1–10 · Practical2027: ص 1–9", "quiz": "Prac-MCQ: ص 1 (Q1–Q8) · Prac-Written: ص 1–2", "extra": null}, "06": {"study": "النظري (171 ص): ص 1–5 (ملف Nature 2027 الجديد)", "quiz": "Theory-MCQ: ص 1–4 (Q1–Q26) · Written: ص 1", "extra": ["Dr_Smart_Extra_Quiz.html#sec-nature", "كويز إضافي 2027 (10)"]}, "07": {"study": "النظري (171 ص): ص 79–83", "quiz": "Theory-MCQ: ص 29–30 (Q194–Q204) · Written: ص 3", "extra": ["Dr_Smart_Extra_Quiz.html#sec-learn", "كويز إضافي (9)"]}, "08": {"study": "النظري (171 ص): ص 101–103", "quiz": "Written: ص 3 · (ضمن Camp Exam 1)", "extra": ["Dr_Smart_Extra_Quiz.html#sec-emo", "كويز إضافي (12)"]}, "09": {"study": "النظري (171 ص): ص 47–56", "quiz": "Theory-MCQ: ص 39–40 (Q262–Q279) · Written: ص 4–5", "extra": ["Dr_Smart_Extra_Quiz.html#sec-comb", "كويز مجمّع إضافي (21)"]}, "10": {"study": "النظري (171 ص): ص 165–169", "quiz": "مفيش كويز منفصل في تيليجرام (راجع Written ص 5)", "extra": null}, "11": {"study": "النظري (171 ص): ص 170–171", "quiz": "مفيش كويز منفصل في تيليجرام", "extra": null}, "12": {"study": "النظري (171 ص): ص 139–146", "quiz": "Theory-MCQ: ص 36 (Q240–Q250) · Written: ص 4 · Camp Exam 2 (26/12)", "extra": ["Dr_Smart_Extra_Quiz.html#sec-camp2", "كويز المعسكر 2 (33 سؤال جديد)"]}, "13": {"study": "العملي (89 ص): ص 26–37 · Practical2027: ص 22–31", "quiz": "Prac-MCQ: ص 3 (Q17–Q23) · Prac-Written: ص 5–7", "extra": null}, "14": {"study": "Practical2027: ص 62–85 (جديد)", "quiz": "Prac-MCQ: ص 7 (Q39–Q45) · Prac-Written: ص 14–16", "extra": ["Dr_Smart_Extra_Quiz.html#sec-prac-hd", "كويز إضافي (6)"]}, "15": {"study": "العملي (89 ص): ص 38–60 · Practical2027: ص 44–61", "quiz": "Prac-MCQ: ص 5–6 (Q32–Q38) · Prac-Written: ص 10–13", "extra": null}, "17": {"study": "العملي (89 ص): ص 78–89 · Practical2027: ص 86–101", "quiz": "Prac-MCQ: ص 8 (Q46–Q56) · Prac-Written: ص 17–20", "extra": null}, "18": {"study": "العملي (89 ص): ص 11–25 · Practical2027: ص 10–21", "quiz": "Prac-MCQ: ص 2 (Q9–Q16) · Prac-Written: ص 3–4", "extra": ["Dr_Smart_Extra_Quiz.html#sec-prac-dpr", "كويز إضافي (4)"]}, "19": {"study": "العملي (89 ص): ص 61–77 · Practical2027: ص 32–43 (+ Print Patch ص 9–20)", "quiz": "Prac-MCQ: ص 4 (Q24–Q31) · Prac-Written: ص 8–9", "extra": null}, "20": {"study": "Practical2027: ص 102–118 (+ Print Patch ص 21–32)", "quiz": "Prac-Written: ص 21–23", "extra": ["Dr_Smart_Extra_Quiz.html#sec-prac-res", "كويز إضافي (2)"]}, "21": {"study": "النظري (171 ص): ص 110–133 (+ Print Patch ص 9–20)", "quiz": "راجع Theory-MCQ ص 13 & الأسئلة الشاملة", "extra": null}, "22": {"study": "النظري (171 ص): ص 104–109", "quiz": "Theory-MCQ: ص 27–28 (Q183–Q193) · Written: ص 3", "extra": ["Dr_Smart_Extra_Quiz.html#sec-comb", "كويز مجمّع إضافي (21)"]}, "24": {"study": "النظري (171 ص): ص 84–100 (+ Print Patch ص 7–8)", "quiz": "Theory-MCQ: ص 31–32 (Q205–Q221) · Written: ص 4", "extra": ["Dr_Smart_Extra_Quiz.html#sec-comb", "كويز مجمّع إضافي (21)"]}, "25": {"study": "النظري (171 ص): Emotion ص 65–71 · Language ص 72–78", "quiz": "Theory-MCQ: ص 22–26 (Q147–Q182) · Written: ص 3", "extra": ["Dr_Smart_Extra_Quiz.html#sec-emo", "كويز إضافي (12)"]}, "26": {"study": "النظري (171 ص): Baheya ص 156–159 · Hegazy ص 160–164", "quiz": "Theory-MCQ: ص 48–49 (Q325–Q336) · Written: ص 5–6", "extra": null}, "29": {"study": "مراجعة شاملة قبل الامتحان", "quiz": "Camp Exam 1 + Camp Exam 2 + كويز الأسئلة الإضافية بالكامل", "extra": ["Dr_Smart_Extra_Quiz.html#sec-camp2", "افتح الكويز الإضافي كامل (208 سؤال)"]}, "16": {"study": "ملف Community 1 الذي نزل على قناة د. سمارت (#82 PDF + حل أسئلة آخر الكتاب)", "quiz": "أسئلة آخر كتاب الكوميونتي (محلولة في الشرح)", "extra": null}};
+
+// ---------- Index (مرجع سريع) ----------
+const ITEM = {}, DAY_OF = {};
+DATA.forEach(d => d.items.forEach(it => { ITEM[it.id] = it; DAY_OF[it.id] = d; }));
+
+// ---------- Helpers ----------
+const $  = id => document.getElementById(id);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fmtDur(min){
+  min = Math.max(0, Math.round(min || 0));
+  const h = Math.floor(min / 60), m = min % 60;
+  if (h && m) return `${h} س ${m} د`;
+  if (h) return `${h} س`;
+  return `${m} د`;
+}
+function todayISO(){
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+}
+function daysBetween(fromISO, toISO){
+  const p = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y, m-1, d); };
+  return Math.round((p(toISO) - p(fromISO)) / 86400000);
+}
+function shortDay(d){ return d.day.split(' — ')[0].replace('اليوم ', 'يوم '); }
+function dateLabel(iso){ if (iso === 'TBD') return 'معلّق'; const [y,m,d] = iso.split('-'); return `${Number(d)}/${Number(m)}`; }
+
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._h);
+  toast._h = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ---------- Storage ----------
+function readJSON(keys, fallback){
+  for (const k of keys) {
+    try {
+      const v = JSON.parse(localStorage.getItem(k) || 'null');
+      if (v && typeof v === 'object') return v;
+    } catch(e) {}
+  }
+  // Fallback: window.name (persists across reloads even if file:/// blocks localStorage)
+  try {
+    if (window.name && window.name.startsWith('DT62_TRACKER:')) {
+      const bag = JSON.parse(window.name.slice(13));
+      for (const k of keys) {
+        if (bag && bag[k] && typeof bag[k] === 'object') return bag[k];
+      }
+    }
+  } catch(e) {}
+  return fallback;
+}
+function writeJSON(k, v){
+  let saved = false;
+  try { localStorage.setItem(k, JSON.stringify(v)); saved = true; } catch(e) {}
+  try {
+    let bag = {};
+    if (window.name && window.name.startsWith('DT62_TRACKER:')) {
+      bag = JSON.parse(window.name.slice(13)) || {};
+    }
+    bag[k] = v;
+    window.name = 'DT62_TRACKER:' + JSON.stringify(bag);
+    saved = true;
+  } catch(e) {}
+  const sp = document.getElementById('saveBadge');
+  if (sp) {
+    sp.textContent = saved ? '💾 تم الحفظ' : '⚠️ استخدم تصدير JSON';
+    sp.style.opacity = '1';
+    clearTimeout(writeJSON._h);
+    writeJSON._h = setTimeout(() => { sp.style.opacity = '.65'; }, 1400);
+  }
+}
+
+let state = readJSON([KEY, ...OLD_KEYS], {});
+let links = readJSON([LINK_KEY], {});
+let PATHS = { ...DEFAULT_PATHS, ...readJSON([PATH_KEY], {}) };
+let ui    = readJSON([UI_KEY], { collapse:{}, celebrated:{}, last:'' });
+let filter = 'all';
+
+function saveAll(){
+  writeJSON(KEY, state);
+  writeJSON(LINK_KEY, links);
+  writeJSON(PATH_KEY, PATHS);
+  writeJSON(UI_KEY, ui);
+}
+
+function getSt(id){
+  const x = state[id] || {};
+  return { w: !!x.w, s: !!x.s, q: !!x.q };
+}
+function isDone(id){ const x = getSt(id); return x.w && x.s && x.q; }
+
+function dayStats(d){
+  let tot = 0, w = 0, s = 0, q = 0, done = 0, cw = 0, cs = 0, cq = 0;
+  let totMin = 0, remMin = 0, totPg = 0, remPg = 0, totQn = 0, remQn = 0, totMcq = 0, totWr = 0;
+  d.items.forEach(it => {
+    const x = getSt(it.id);
+    const dm = it.durMin || 0, pg = it.pg || 0, qn = it.qn || 0;
+    tot += it.w;
+    totMin += dm; totPg += pg; totQn += qn; totMcq += (it.mcq || 0); totWr += (it.wr || 0);
+    if (x.w) { w += it.w; cw++; } else { remMin += dm; }
+    if (x.s) { s += it.w; cs++; } else { remPg += pg; }
+    if (x.q) { q += it.w; cq++; } else { remQn += qn; }
+    if (x.w && x.s && x.q) done++;
+  });
+  return { tot, w, s, q, done, cw, cs, cq, totMin, remMin, totPg, remPg, totQn, remQn, totMcq, totWr, pct: tot ? Math.round((w + s + q) / (3 * tot) * 100) : 0 };
+}
+
+// ---------- Links (مكان الملفات) ----------
+function joinPath(folder, name){ return folder.replace(/[\\/]+$/, '') + '/' + name; }
+function resolvePath(it, kind){
+  const ov = links[it.id] && links[it.id][kind];
+  if (ov) return ov;
+  if (it.loc && it.loc[kind]) return it.loc[kind];
+  if (kind === 'file' && PATHS.fileFolder) return joinPath(PATHS.fileFolder, it.f);
+  return '';
+}
+function toHref(p){
+  if (!p) return '';
+  const s0 = p.trim();
+  if (/^(https?|drsmartplay):\/\//i.test(s0)) return s0;
+  let s = s0.replace(/^file:\/\/\/?/i, '').replace(/\\/g, '/').replace(/^\/+/, '');
+  return 'drsmartplay://' + encodeURI(s).replace(/#/g, '%23').replace(/\?/g, '%3F');
+}
+function linkHtml(it, kind, label, icon, cls = 'lnk'){
+  const p = resolvePath(it, kind);
+  if (!p) return `<button class="${cls} empty" data-edit="${esc(it.id)}">${icon} ${label} <span>＋</span></button>`;
+  return `<a class="${cls}" href="${esc(toHref(p))}" data-track="${esc(it.id)}" title="${esc(p)}">${icon} ${label}</a>`;
+}
+
+// ---------- Current / next ----------
+function pickCurrent(){
+  const last = ui.last && ITEM[ui.last];
+  if (last && !isDone(last.id)) return last;
+  return DATA.flatMap(d => d.items).find(it => !isDone(it.id)) || null;
+}
+function setLast(id){ ui.last = id; writeJSON(UI_KEY, ui); }
+
+function fmtDaysAr(val){
+  const q = Math.round(Math.max(0, val) * 4) / 4; // أقرب ربع يوم
+  if (q <= 0) return 'ماشي تمام (0 يوم)';
+  const whole = Math.floor(q);
+  const frac = Math.round((q - whole) * 4); // 0,1,2,3
+  if (whole === 0) {
+    if (frac === 1) return 'ربع يوم';
+    if (frac === 2) return 'نص يوم';
+    return 'تلات تربع يوم';
+  }
+  if (whole === 1) {
+    if (frac === 0) return 'يوم';
+    if (frac === 1) return 'يوم وربع';
+    if (frac === 2) return 'يوم ونص';
+    return 'يومين إلا ربع';
+  }
+  if (whole === 2) {
+    if (frac === 0) return 'يومين';
+    if (frac === 1) return 'يومين وربع';
+    if (frac === 2) return 'يومين ونص';
+    return 'تلات أيام إلا ربع';
+  }
+  const wStr = whole <= 10 ? `${whole} أيام` : `${whole} يوم`;
+  if (frac === 0) return wStr;
+  if (frac === 1) return `${wStr} وربع`;
+  if (frac === 2) return `${wStr} ونص`;
+  return `${whole + 1} أيام إلا ربع`;
+}
+
+// ---------- Compute totals (أوزان أيام متساوية + لحد نهاية المنهج فقط + إجازة 28/12) ----------
+function compute(){
+  const today = todayISO();
+  const isRestDay = d => REST_DATES.has(d.date);
+  const isRevDay  = d => REV_DATES.has(d.date);
+
+  const C = { today, todayIsRest: REST_DATES.has(today), todayLabel:null,
+              totalW:0, targetW:0, totItems:0, takenItems:0,
+              E:{w:0,s:0,q:0}, N:{w:0,s:0,q:0},
+              TE:{w:0,s:0,q:0}, TN:{w:0,s:0,q:0},
+              // أوزان الأيام المتساوية لحد نهاية المنهج
+              currTotalDays:0, currTargetDays:0,
+              currDoneDays:{w:0,s:0,q:0},
+              currPct:{w:0,s:0,q:0},
+              backlog:{w:0,s:0,q:0}, avgBacklog:0, currAvgPct:0 };
+
+  DATA.forEach(d => {
+    if (d.date === today) C.todayLabel = d.day;
+    const rest = isRestDay(d);
+    const rev  = isRevDay(d);
+    const isTaken = !rev && !rest && d.date <= today;
+
+    // وزن اليوم الكلي = 1.0 يوم متساوي لأيام المنهج غير الإجازة
+    const dayWSum = d.items.reduce((a, it) => a + (it.w || 1), 0) || 1;
+    if (!rev && !rest) {
+      C.currTotalDays += 1;
+      if (d.date <= today) C.currTargetDays += 1;
+    }
+
+    d.items.forEach(it => {
+      C.totItems++;
+      if (!rev) C.totalW += it.w;
+      if (isTaken) { C.targetW += it.w; C.takenItems++; }
+      const share = (!rev && !rest) ? ((it.w || 1) / dayWSum) : 0;
+      const x = getSt(it.id);
+      ['w','s','q'].forEach(k => {
+        if (x[k]) {
+          if (!rev) C.E[k] += it.w;
+          C.N[k]++;
+          if (!rev && !rest) C.currDoneDays[k] += share;
+          if (isTaken) { C.TE[k] += it.w; C.TN[k]++; }
+        }
+      });
+    });
+  });
+
+  // نسب التقدم لحد نهاية المنهج (بأوزان أيام متساوية)
+  ['w','s','q'].forEach(k => {
+    C.currPct[k] = C.currTotalDays ? Math.round(C.currDoneDays[k] / C.currTotalDays * 100) : 0;
+    C.backlog[k] = Math.max(0, C.currTargetDays - C.currDoneDays[k]);
+  });
+  C.currAvgPct = Math.round((C.currPct.w + C.currPct.s + C.currPct.q) / 3);
+  C.avgBacklog = (C.backlog.w + C.backlog.s + C.backlog.q) / 3;
+
+  C.P   = { w: C.currPct.w, s: C.currPct.s, q: C.currPct.q };
+  C.TP  = { w: pct(C.TE.w, C.targetW), s: pct(C.TE.s, C.targetW), q: pct(C.TE.q, C.targetW) };
+  C.tP  = C.currTotalDays ? Math.round(C.currTargetDays / C.currTotalDays * 100) : 0;
+  C.avg = C.currAvgPct;
+  C.tAvg = Math.round((C.TP.w + C.TP.s + C.TP.q) / 3);
+  C.diff = +(((C.currDoneDays.w + C.currDoneDays.s + C.currDoneDays.q) / 3) - C.currTargetDays).toFixed(2);
+  C.rem = { min:0, pg:0, qn:0, tMin:0, tPg:0, tQn:0, tTotMin:0, tTotPg:0, tTotQn:0, totMin:0, totPg:0, totQn:0 };
+  DATA.forEach(d => {
+    const rest = isRestDay(d), rev = isRevDay(d);
+    const isTaken = !rev && !rest && d.date <= today;
+    d.items.forEach(it => {
+      const dm = it.durMin || 0, pg = it.pg || 0, qn = it.qn || 0;
+      const x = getSt(it.id);
+      if (!rev) { C.rem.totMin += dm; C.rem.totPg += pg; C.rem.totQn += qn; }
+      if (isTaken) { C.rem.tTotMin += dm; C.rem.tTotPg += pg; C.rem.tTotQn += qn; }
+      if (!x.w && !rev) { C.rem.min += dm; if (isTaken) C.rem.tMin += dm; }
+      if (!x.s && !rev) { C.rem.pg  += pg; if (isTaken) C.rem.tPg  += pg; }
+      if (!x.q && !rev) { C.rem.qn  += qn; if (isTaken) C.rem.tQn  += qn; }
+    });
+  });
+  return C;
+}
+
+// ---------- Visual helpers ----------
+function setRing(circle, p){ circle.style.strokeDashoffset = 100 - Math.max(0, Math.min(100, p)); }
+function tween(el, to, suffix = '%'){
+  const from = +(el.dataset.v || 0);
+  el.dataset.v = to;
+  if (reduceMotion) { el.textContent = to + suffix; return; }
+  const t0 = performance.now(), dur = 700;
+  const step = t => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(from + (to - from) * e) + suffix;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function gapOf(earned, targetW){
+  const d = +(earned - targetW).toFixed(1);
+  if (d >= 0.5) return { cls:'ahead', txt:`🟢 سابق الهدف (+${d})` };
+  if (d >= -1)  return { cls:'on',    txt:'🟡 ماشي على الهدف' };
+  return          { cls:'behind', txt:`🔴 ناقص ${Math.abs(d)} عشان تلحق` };
+}
+const ringSvg = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="42"/><circle class="rp" pathLength="100" cx="50" cy="50" r="42"/></svg>`;
+const mark = (label, on) => `<span class="chipok ${on ? 'on' : ''}">${on ? '✔' : '○'} ${label}</span>`;
+
+// ---------- Build (مرة واحدة) ----------
+function buildTimeline(){
+  const tl = $('timeline');
+  DATA.forEach(d => {
+    const b = document.createElement('button');
+    b.className = 'node';
+    b.dataset.date = d.date;
+    b.innerHTML = `<div class="ringbox">${ringSvg()}<div class="rc"><b class="nv">0%</b></div></div>
+                   <b class="nm">${esc(shortDay(d))}</b><small>${esc(dateLabel(d.date))}</small>
+                   <div class="node-mini"></div>`;
+    b.addEventListener('click', () => goDay(d.date));
+    tl.appendChild(b);
+  });
+}
+
+const chartCols = {};
+function buildChart(){
+  const ch = $('chart');
+  DATA.forEach(d => {
+    const c = document.createElement('button');
+    c.className = 'col';
+    c.dataset.date = d.date;
+    c.title = d.day;
+    c.innerHTML = `<div class="sticks">
+        <span class="stick w"><i></i></span><span class="stick s"><i></i></span><span class="stick q"><i></i></span>
+      </div><div class="dl">${esc(dateLabel(d.date))}</div>`;
+    c.addEventListener('click', () => goDay(d.date));
+    ch.appendChild(c);
+    chartCols[d.date] = c;
+  });
+}
+
+let itemEls = {};
+let dayEls  = {};
+
+function passFilter(it){
+  if (filter === 'todo') return !isDone(it.id);
+  if (filter === 'done') return isDone(it.id);
+  return true;
+}
+
+function tgHtml(k, label){
+  return `<button class="tg" data-k="${k}" aria-pressed="false">
+      <span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span>${label}</span></button>`;
+}
+
+function makeItem(it){
+  const el = document.createElement('article');
+  el.className = 'item';
+  el.dataset.id = it.id;
+  const tags = `<span class="tag ${it.diff}">${DIFF_LBL[it.diff]} · وزن ${it.w}</span>` +
+               (it.tags || []).map(tg => `<span class="tag ${esc(tg)}">${TAG_LBL[tg]}</span>`).join('');
+  el.innerHTML = `
+    <div class="it-top">
+      <span class="num">${esc(it.id)}</span>
+      <h3>${esc(it.t)}</h3>
+      <span class="done-mark">✔ خلصت</span>
+    </div>
+    <div class="tags">${tags}</div>
+    <div class="meta"><span>⏱ ${esc(it.durMin ? (it.durEst ? '≈'+it.durMin+' د (تقدير)' : it.dur) : it.dur)}</span><span>📄 ${esc(it.pg ? it.pg+' ص' : (it.pages && it.pages !== '—' ? it.pages : 'غير محدد'))}</span>${it.mcq ? `<span class="m-mcq">${it.mcq} MCQ</span>` : ''}${it.wr ? `<span class="m-wr">✍️ ${it.wr} ريتن</span>` : ''}${!it.qn ? '<span>بدون كويز</span>' : ''}</div>
+    <div class="file">${esc(it.f)}</div>
+    <div class="togs">${tgHtml('w','🎧 سماع')}${tgHtml('s','📖 مذاكرة')}${tgHtml('q','✅ حل')}</div>
+    <div class="it-prog"><div class="track"><i class="fill"></i></div><b>0/3</b></div>
+    <div class="links"></div>`;
+  return el;
+}
+
+function makeDay(d){
+  const sec = document.createElement('section');
+  sec.className = 'day';
+  sec.dataset.date = d.date;
+  const isToday = d.date === todayISO();
+  const isRest = REST_DATES.has(d.date);
+  sec.innerHTML = `
+    <button class="day-h" aria-expanded="true">
+      <div>
+        <div class="dtitle">${esc(d.day)}${isToday ? '<span class="badge-today">📍 النهاردة</span>' : ''}${isRest ? '<span class="badge-rest">🌴 إجازة راحة (مش محسوبة)</span>' : ''}</div>
+        <div class="dsub"></div>
+      </div>
+      <div class="day-meter">
+        <div class="track"><i class="fill"></i></div>
+        <span class="dpct">0%</span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </div>
+    </button>
+    <div class="day-body"></div>`;
+  const body = sec.querySelector('.day-body');
+  d.items.filter(passFilter).forEach(it => {
+    const el = makeItem(it);
+    itemEls[it.id] = el;
+    body.appendChild(el);
+  });
+  return sec;
+}
+
+function buildDays(){
+  const root = $('days');
+  root.innerHTML = '';
+  itemEls = {};
+  dayEls  = {};
+  const today = todayISO();
+  let n = 0;
+  DATA.forEach(d => {
+    if (filter === 'today' && d.date !== today) return;
+    if (filter === 'd13' && !d.d13) return;
+    if (!d.items.some(passFilter)) return;
+    const sec = makeDay(d);
+    root.appendChild(sec);
+    dayEls[d.date] = sec;
+    n++;
+  });
+  if (!n) root.innerHTML = '<div class="empty-state">مفيش محاضرات بالفلتر ده 👀</div>';
+}
+
+// ---------- Paint (تحديث بدون إعادة بناء) ----------
+function paintTopbar(C){
+  $('tbW').style.width = C.P.w + '%';
+  $('tbS').style.width = C.P.s + '%';
+  $('tbQ').style.width = C.P.q + '%';
+  $('tbWv').textContent = C.P.w + '%';
+  $('tbSv').textContent = C.P.s + '%';
+  $('tbQv').textContent = C.P.q + '%';
+
+  const rawLeft = daysBetween(C.today, EXAM_DATE);
+  const left = rawLeft - 1;
+  const dayWord = left === 1 ? 'يوم' : left === 2 ? 'يومين' : left <= 10 ? 'أيام' : 'يوم';
+  $('tbCd').textContent = rawLeft > 1  ? `⏳ باقي ${left === 2 ? 'يومين' : left + ' ' + dayWord} للامتحان` :
+                          rawLeft === 1 ? '⚡ الامتحان بكرة!' :
+                          rawLeft === 0 ? '🎯 النهاردة الامتحان' : '✓ الامتحان خلص';
+}
+
+function paintPace(C){
+  // تحديث بانر "مراكم كام يوم؟" العلوي (أوزان متساوية + نهاية المنهج + إجازة 28/12)
+  const restBadge = $('blRestBadge');
+  if (restBadge) restBadge.hidden = !C.todayIsRest;
+  const blMain = $('blMain');
+  if (blMain) {
+    const avgTxt = fmtDaysAr(C.avgBacklog);
+    blMain.textContent = C.avgBacklog <= 0.12 ? `🟢 ${avgTxt}` : `🔴 مراكم ${avgTxt}`;
+    blMain.classList.toggle('ok', C.avgBacklog <= 0.12);
+  }
+  const setBl = (k, pId, dId, sId) => {
+    $(pId).textContent = `${C.currPct[k]}% من المنهج`;
+    const bTxt = fmtDaysAr(C.backlog[k]);
+    const el = $(dId);
+    el.textContent = C.backlog[k] <= 0.12 ? `✓ ${bTxt}` : `مراكم: ${bTxt}`;
+    el.classList.toggle('ok', C.backlog[k] <= 0.12);
+    $(sId).textContent = `${C.currDoneDays[k].toFixed(2)} من ${C.currTotalDays} يوم منهج (هدف اليوم: ${C.currTargetDays})`;
+  };
+  setBl('w', 'blWp', 'blWd', 'blWs');
+  setBl('s', 'blSp', 'blSd', 'blSs');
+  setBl('q', 'blQp', 'blQd', 'blQs');
+
+  $('paceMeta').textContent = `(من أيام المنهج لحد النهاردة بدون الإجازة — ${C.takenItems} محاضرة)`;
+  tween($('paceAvg'), C.tAvg);
+  $('paceOverallBar').style.width = C.tAvg + '%';
+  $('paceWp').textContent = C.TP.w + '%';
+  $('paceSp').textContent = C.TP.s + '%';
+  $('paceQp').textContent = C.TP.q + '%';
+  $('paceWb').style.width = C.TP.w + '%';
+  $('paceSb').style.width = C.TP.s + '%';
+  $('paceQb').style.width = C.TP.q + '%';
+  $('paceWc').textContent = `${C.TN.w}/${C.takenItems} فيديو`;
+  $('paceSc').textContent = `${C.TN.s}/${C.takenItems} مذاكرة`;
+  $('paceQc').textContent = `${C.TN.q}/${C.takenItems} كويز`;
+  $('remVid').textContent = fmtDur(C.rem.tMin);
+  $('remVidSub').textContent = `(من اللي اتاخد: ${fmtDur(C.rem.tTotMin)} · باقي المعسكر كله: ${fmtDur(C.rem.min)})`;
+  $('remPg').textContent = `${C.rem.tPg} ص`;
+  $('remPgSub').textContent = `(من اللي اتاخد: ${C.rem.tTotPg} ص · باقي المعسكر كله: ${C.rem.pg} ص)`;
+  $('remQ').textContent = `${C.rem.tQn} سؤال`;
+  $('remQSub').textContent = `(من اللي اتاخد: ${C.rem.tTotQn} · باقي المعسكر كله: ${C.rem.qn})`;
+}
+
+function paintKpis(C){
+  const map = [
+    { ring:'rW', num:'kW', gap:'gW', v:C.P.w, e:C.E.w, k:'w' },
+    { ring:'rS', num:'kS', gap:'gS', v:C.P.s, e:C.E.s, k:'s' },
+    { ring:'rQ', num:'kQ', gap:'gQ', v:C.P.q, e:C.E.q, k:'q' },
+  ];
+  map.forEach(m => {
+    setRing($(m.ring), m.v);
+    tween($(m.num), m.v);
+    const g = gapOf(m.e, C.targetW);
+    const el = $(m.gap);
+    el.className = 'gap ' + g.cls;
+    el.textContent = g.txt;
+  });
+  setRing($('rT'), C.tP);
+  tween($('kT'), C.tP);
+
+  const pill = $('statusPill');
+  if (C.diff >= 0.5)      { pill.className = 'status st-ahead';  pill.textContent = `🟢 سابق الجدول (+${C.diff})`; }
+  else if (C.diff >= -1.5){ pill.className = 'status st-on';     pill.textContent = `🟡 ماشي على الجدول`; }
+  else                    { pill.className = 'status st-behind'; pill.textContent = `🔴 متأخر ${Math.abs(C.diff)} نقطة`; }
+}
+
+function pickNext(k){
+  return DATA.flatMap(d => d.items).find(it => !getSt(it.id)[k]) || null;
+}
+
+function paintHero(C){
+  setRing($('heroRing'), C.avg);
+  tween($('heroPct'), C.avg);
+  const it = pickCurrent();
+  if (!it) {
+    $('heroEyebrow').textContent = '🎉 خلصت كل المحاضرات';
+    $('heroTitle').textContent = 'ممتاز يا بطل!';
+    $('heroSub').innerHTML = '';
+    $('heroActions').innerHTML = '';
+    return;
+  }
+  const d = DAY_OF[it.id];
+  const x = getSt(it.id);
+  $('heroEyebrow').textContent = `📍 كمّل من هنا (مكان ما وقفت) — ${d.day}`;
+  $('heroTitle').textContent = `${it.id}. ${it.t}`;
+  $('heroSub').innerHTML = mark('سماع', x.w) + mark('مذاكرة', x.s) + mark('حل', x.q);
+
+  const nextW = pickNext('w'), nextS = pickNext('s'), nextQ = pickNext('q');
+  const nextCard = (cls, icon, lbl, item, extraBtn) => {
+    if (!item) return `<div class="hn-card ${cls}"><div class="hn-lbl">${icon} ${lbl}</div><div class="hn-done">✔ خلصت الكل</div></div>`;
+    const nd = DAY_OF[item.id];
+    const dayTag = esc(shortDay(nd));
+    return `<div class="hn-card ${cls}">
+      <div class="hn-lbl"><span>${icon} ${lbl}</span><span>${dayTag}</span></div>
+      <div class="hn-title" title="${esc(item.id + '. ' + item.t)}">${esc(item.id)}. ${esc(item.t)}</div>
+      <div class="hn-btns">
+        <button class="btn primary" data-jump="${esc(item.id)}">▶ روح لها</button>
+        ${extraBtn(item)}
+      </div>
+    </div>`;
+  };
+  $('heroActions').innerHTML = `<div class="hero-next">` +
+    nextCard('w', '🎧', 'الفيديو التالي', nextW, x => linkHtml(x, 'lec', 'افتح', '🎬', 'btn')) +
+    nextCard('s', '📖', 'المذاكرة التالية', nextS, x => STUDY_QUIZ[x.id] ? `<button class="btn" data-info="study" data-iid="${esc(x.id)}">📄 الصفحات</button>` : '') +
+    nextCard('q', '✅', 'الكويز التالي', nextQ, x => STUDY_QUIZ[x.id] ? `<button class="btn" data-info="quiz" data-iid="${esc(x.id)}">❓ الأسئلة</button>` : '') +
+  `</div>`;
+}
+
+function paintChart(){
+  DATA.forEach(d => {
+    const c = chartCols[d.date];
+    const ds = dayStats(d);
+    const bars = c.querySelectorAll('.stick i');
+    bars[0].style.height = pct(ds.w, ds.tot) + '%';
+    bars[1].style.height = pct(ds.s, ds.tot) + '%';
+    bars[2].style.height = pct(ds.q, ds.tot) + '%';
+    c.title = `${d.day}\n🎧 ${pct(ds.w, ds.tot)}% · 📖 ${pct(ds.s, ds.tot)}% · ✅ ${pct(ds.q, ds.tot)}%`;
+    c.classList.toggle('today', d.date === todayISO());
+  });
+}
+
+function paintTimeline(){
+  $$('.node', $('timeline')).forEach(b => {
+    const d = DATA.find(x => x.date === b.dataset.date);
+    const ds = dayStats(d);
+    setRing(b.querySelector('.rp'), ds.pct);
+    b.querySelector('.nv').textContent = ds.pct + '%';
+    const n = d.items.length;
+    b.querySelector('.node-mini').innerHTML =
+      `<span class="${ds.cw===n?'all':''}" title="فيديوهات">🎧${ds.cw}/${n}</span>` +
+      `<span class="${ds.cs===n?'all':''}" title="مذاكرة">📖${ds.cs}/${n}</span>` +
+      `<span class="${ds.cq===n?'all':''}" title="كويزات">✅${ds.cq}/${n}</span>`;
+    b.classList.toggle('today', d.date === todayISO());
+    b.classList.toggle('done', ds.done === d.items.length);
+  });
+}
+
+function paintDays(){
+  const today = todayISO();
+  DATA.forEach(d => {
+    const sec = dayEls[d.date];
+    if (!sec) return;
+    const ds = dayStats(d);
+    const pref = ui.collapse[d.date];
+    const collapsed = pref !== undefined ? pref : (ds.pct === 100 && d.date !== today);
+    sec.classList.toggle('collapsed', collapsed);
+    sec.classList.toggle('today', d.date === today);
+    sec.querySelector('.day-h').setAttribute('aria-expanded', String(!collapsed));
+    sec.querySelector('.day-meter .fill').style.width = ds.pct + '%';
+    sec.querySelector('.dpct').textContent = ds.pct + '%';
+    const n = d.items.length;
+    const vInfo = ds.totMin ? ` · ${fmtDur(ds.totMin)}` : '';
+    const pInfo = ds.totPg  ? ` · ${ds.totPg} ص` : '';
+    const wp = n ? Math.round(ds.cw / n * 100) : 0;
+    const sp = n ? Math.round(ds.cs / n * 100) : 0;
+    const qp = n ? Math.round(ds.cq / n * 100) : 0;
+    sec.querySelector('.dsub').innerHTML =
+      `<span class="dchip w ${ds.cw===n?'all':''}">🎧 <span class="cbar"><i style="width:${wp}%"></i></span> ${ds.cw}/${n}${vInfo}</span>` +
+      `<span class="dchip s ${ds.cs===n?'all':''}">📖 <span class="cbar"><i style="width:${sp}%"></i></span> ${ds.cs}/${n}${pInfo}</span>` +
+      `<span class="dchip q ${ds.cq===n?'all':''}">✅ <span class="cbar"><i style="width:${qp}%"></i></span> ${ds.cq}/${n}</span>` +
+      (ds.totMcq ? `<span class="dchip mcq">${ds.totMcq} MCQ</span>` : '') +
+      (ds.totWr  ? `<span class="dchip wr">✍️ ${ds.totWr} ريتن</span>` : '') +
+      `<span class="dchip tot">${ds.done}/${n} مكتمل · ${ds.pct}%</span>`;
+  });
+}
+
+function paintItems(){
+  Object.keys(itemEls).forEach(id => {
+    const el = itemEls[id];
+    const it = ITEM[id];
+    const x = getSt(id);
+    const done = isDone(id);
+    el.classList.toggle('done', done);
+    $$('.tg', el).forEach(b => b.setAttribute('aria-pressed', String(!!x[b.dataset.k])));
+    const cnt = (x.w ? 1 : 0) + (x.s ? 1 : 0) + (x.q ? 1 : 0);
+    el.querySelector('.it-prog .fill').style.width = (cnt / 3 * 100) + '%';
+    el.querySelector('.it-prog b').textContent = cnt + '/3';
+    const sq = STUDY_QUIZ[id];
+    const studyBtn = sq
+      ? `<button class="lnk act-study" data-info="study" data-iid="${esc(id)}">📖 المذاكرة</button>`
+      : '';
+    const quizBtn = sq
+      ? `<button class="lnk act-quiz" data-info="quiz" data-iid="${esc(id)}">✅ الكويزات</button>`
+      : '';
+    el.querySelector('.links').innerHTML =
+      linkHtml(it, 'lec',  'الفيديو', '🎬') +
+      studyBtn +
+      quizBtn +
+      `<button class="lnk ico" data-edit="${esc(id)}" title="تعديل مكان الفيديو">✎</button>`;
+  });
+}
+
+function paintFilters(){
+  $$('.seg button').forEach(b => {
+    const on = b.dataset.f === filter;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+
+function refreshAll(){
+  const C = compute();
+  paintTopbar(C);
+  paintPace(C);
+  paintKpis(C);
+  paintHero(C);
+  paintChart();
+  paintTimeline();
+  paintDays();
+  paintItems();
+  paintFilters();
+  return C;
+}
+
+// ---------- Navigation ----------
+function spot(id){
+  if (!itemEls[id]) {
+    filter = 'all';
+    buildDays();
+    refreshAll();
+  }
+  const el = itemEls[id];
+  if (!el) return;
+  const day = el.closest('.day');
+  if (day && day.classList.contains('collapsed')) {
+    ui.collapse[day.dataset.date] = false;
+    saveAll();
+    paintDays();
+  }
+  el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  el.classList.remove('spot');
+  void el.offsetWidth;
+  el.classList.add('spot');
+}
+
+function goDay(date){
+  filter = 'all';
+  buildDays();
+  ui.collapse[date] = false;
+  saveAll();
+  refreshAll();
+  const sec = dayEls[date];
+  if (sec) sec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+}
+
+// ---------- Celebrations (canvas confetti) ----------
+const fx = $('fx'), fxc = fx.getContext('2d');
+let parts = [], fxRaf = 0;
+function resizeFx(){
+  fx.width = innerWidth * devicePixelRatio;
+  fx.height = innerHeight * devicePixelRatio;
+  fxc.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+}
+addEventListener('resize', resizeFx); resizeFx();
+
+function burst(x, y, n = 80){
+  if (reduceMotion) return;
+  const cols = ['#38bdf8','#22c55e','#fde68a','#a78bfa','#f472b6','#fb923c'];
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 8;
+    parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 5, g: .24,
+                 r: 3 + Math.random() * 3, c: cols[i % cols.length], life: 1,
+                 rot: Math.random() * 6, vr: (Math.random() - .5) * .35 });
+  }
+  if (!fxRaf) fxRaf = requestAnimationFrame(fxLoop);
+}
+function fxLoop(){
+  fxc.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life > 0);
+  parts.forEach(p => {
+    p.vy += p.g; p.vx *= .99; p.x += p.vx; p.y += p.vy;
+    p.life -= .011; p.rot += p.vr;
+    fxc.save();
+    fxc.globalAlpha = Math.max(0, p.life);
+    fxc.translate(p.x, p.y); fxc.rotate(p.rot);
+    fxc.fillStyle = p.c;
+    fxc.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+    fxc.restore();
+  });
+  fxRaf = parts.length ? requestAnimationFrame(fxLoop) : 0;
+}
+function burstAt(el, n){
+  const r = el.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, n);
+}
+
+// ---------- Interactions ----------
+function onToggle(id, k, btn){
+  const before = compute();
+  const x = getSt(id);
+  const wasDone = x.w && x.s && x.q;
+  state[id] = { ...x, [k]: !x[k] };
+  setLast(id);
+
+  // نبض على الزرار
+  btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+
+  const now = getSt(id);
+  const nowDone = now.w && now.s && now.q;
+  const item = ITEM[id];
+  const day = DAY_OF[id];
+
+  if (!wasDone && nowDone){
+    toast(`🎉 خلصت ${id}. ${item.t}`);
+    const card = itemEls[id];
+    if (card){
+      burstAt(card, 90);
+      card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+    }
+  } else if (now[k]) {
+    burstAt(btn, 18);
+  }
+
+  const dStat = dayStats(day);
+  if (dStat.pct === 100 && !ui.celebrated[day.date]){
+    ui.celebrated[day.date] = true;
+    toast(`🏆 ${day.day.split(' — ')[0]} اكتمل 100%!`);
+    burst(innerWidth / 2, innerHeight / 3, 160);
+  }
+
+  const after = compute();
+  if (Math.floor(before.avg / 25) < Math.floor(after.avg / 25)){
+    const m = Math.floor(after.avg / 25) * 25;
+    toast(m >= 100 ? '🏁 كل حاجة خلصت!' : `🚀 وصلت ${m}% من الإجمالي!`);
+    burst(innerWidth / 2, innerHeight / 2, 120);
+  }
+
+  saveAll();
+  if (filter === 'todo' || filter === 'done') buildDays();
+  refreshAll();
+}
+
+$('days').addEventListener('click', e => {
+  const tg = e.target.closest('.tg');
+  if (tg){
+    const card = tg.closest('.item');
+    onToggle(card.dataset.id, tg.dataset.k, tg);
+    return;
+  }
+  const dh = e.target.closest('.day-h');
+  if (dh){
+    const sec = dh.closest('.day');
+    const nowCollapsed = !sec.classList.contains('collapsed');
+    ui.collapse[sec.dataset.date] = nowCollapsed;
+    saveAll();
+    paintDays();
+    return;
+  }
+  const ed = e.target.closest('[data-edit]');
+  if (ed){ openEditor(ed.dataset.edit); return; }
+  const info = e.target.closest('[data-info]');
+  if (info){ openInfo(info.dataset.iid, info.dataset.info); return; }
+  const tr = e.target.closest('a[data-track]');
+  if (tr){ setLast(tr.dataset.track); }
+});
+
+document.addEventListener('click', e => {
+  const j = e.target.closest('[data-jump]');
+  if (j){ spot(j.dataset.jump); return; }
+  const ed = e.target.closest('#heroActions [data-edit]');
+  if (ed){ openEditor(ed.dataset.edit); return; }
+  const hi = e.target.closest('#heroActions [data-info]');
+  if (hi){ openInfo(hi.dataset.iid, hi.dataset.info); return; }
+  const tr = e.target.closest('#heroActions a[data-track]');
+  if (tr){ setLast(tr.dataset.track); }
+});
+
+$$('.seg button').forEach(b => b.addEventListener('click', () => {
+  filter = b.dataset.f;
+  buildDays();
+  refreshAll();
+}));
+
+// ---------- Info Modal (المذاكرة / الكويزات) ----------
+function openInfo(id, mode){
+  const it = ITEM[id];
+  const sq = STUDY_QUIZ[id];
+  if (!it || !sq) return;
+  editingId = null;
+  $('mdItem').hidden = true;
+  $('mdGlobal').hidden = true;
+  $('mdClear').hidden = true;
+  $('mdSave').hidden = true;
+  $('mdCancel').textContent = 'إغلاق';
+  if (mode === 'study') {
+    $('mdTitle').textContent = `📖 المذاكرة: ${it.id}. ${it.t}`;
+    $('mdDesc').textContent = 'الصفحات المطلوبة للمحاضرة دي (النظري 171 ص + الإضافات / العملي):';
+    $('mdInfoBody').innerHTML = `<div class="info-box study">${esc(sq.study)}</div>`;
+  } else {
+    $('mdTitle').textContent = `✅ الكويزات: ${it.id}. ${it.t}`;
+    $('mdDesc').textContent = 'أماكن أسئلة المحاضرة دي في ملفاتك + الكويز التفاعلي الإضافي:';
+    const cta = sq.extra
+      ? `<div class="info-cta"><a class="btn primary" href="${esc(sq.extra[0])}" data-track="${esc(id)}">🧩 افتح ${esc(sq.extra[1])}</a></div>`
+      : '';
+    $('mdInfoBody').innerHTML = `<div class="info-box quiz">${esc(sq.quiz)}</div>${cta}`;
+  }
+  $('mdInfoBody').hidden = false;
+  setLast(id);
+  $('modal').classList.add('open');
+}
+
+// ---------- Editor (مكان الملفات) ----------
+let editingId = null;
+function openEditor(id){
+  editingId = id || null;
+  const isItem = !!id;
+  $('mdInfoBody').hidden = true;
+  $('mdSave').hidden = false;
+  $('mdCancel').textContent = 'إلغاء';
+  $('mdItem').hidden = !isItem;
+  $('mdGlobal').hidden = isItem;
+  $('mdClear').hidden = !(isItem && links[id]);
+  if (isItem){
+    const it = ITEM[id];
+    $('mdTitle').textContent = `🎬 مكان الفيديو: ${it.id}. ${it.t}`;
+    $('mdDesc').textContent = 'حط مسار الفيديو الكامل أو لينك file:/// — التغيير بيتحفظ على جهازك.';
+    $('inLec').value  = (links[id] && links[id].lec)  || (it.loc && it.loc.lec)  || '';
+  } else {
+    $('mdTitle').textContent = '⚙ إعدادات المجلدات';
+    $('mdDesc').textContent = 'الفولدر ده بيتركّب عليه اسم كل ملف محاضرة تلقائيًا.';
+    $('inFileFolder').value = PATHS.fileFolder || '';
+  }
+  $('modal').classList.add('open');
+  setTimeout(() => (isItem ? $('inLec') : $('inFileFolder')).focus(), 60);
+}
+function closeEditor(){ $('modal').classList.remove('open'); editingId = null; }
+
+$('mdSave').addEventListener('click', () => {
+  if (editingId){
+    const clean = {
+      lec:  $('inLec').value.trim(),
+    };
+    Object.keys(clean).forEach(k => { if (!clean[k]) delete clean[k]; });
+    if (Object.keys(clean).length) links[editingId] = clean;
+    else delete links[editingId];
+    toast('اتحفظ المكان ✔');
+  } else {
+    PATHS.fileFolder = $('inFileFolder').value.trim();
+    toast('اتحفظ الفولدر ✔');
+  }
+  saveAll();
+  closeEditor();
+  refreshAll();
+});
+$('mdClear').addEventListener('click', () => {
+  if (editingId) delete links[editingId];
+  saveAll();
+  closeEditor();
+  refreshAll();
+  toast('اتمسح المكان');
+});
+$('mdCancel').addEventListener('click', closeEditor);
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeEditor(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeEditor(); });
+$('btnSettings').addEventListener('click', () => openEditor(null));
+
+// ---------- Export / Import / Reset ----------
+$('btnExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ state, links, paths: PATHS }, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'psychiatry_camp_backup_v4.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$('btnImport').addEventListener('click', () => $('importFile').click());
+$('importFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result);
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('bad');
+      const src = obj.state && typeof obj.state === 'object' ? obj.state : obj;
+      const clean = {};
+      for (const [k, v] of Object.entries(src)) {
+        if (ITEM[k] && v && typeof v === 'object') clean[k] = { w: !!v.w, s: !!v.s, q: !!v.q };
+      }
+      state = clean;
+      if (obj.links && typeof obj.links === 'object') links = obj.links;
+      if (obj.paths && typeof obj.paths === 'object') PATHS = { ...PATHS, ...obj.paths };
+      saveAll();
+      refreshAll();
+      toast('تم استيراد الـ Backup ✔');
+    } catch (err) {
+      toast('الملف ده مش Backup صالح');
+    }
+  };
+  r.readAsText(file);
+});
+
+$('btnReset').addEventListener('click', () => {
+  if (confirm('متأكد إنك عايز تصفر كل العلامات؟')) {
+    state = {};
+    ui.celebrated = {};
+    saveAll();
+    refreshAll();
+    toast('اتصفرت كل العلامات');
+  }
+});
+
+// ---------- Start ----------
+buildTimeline();
+buildChart();
+buildDays();
+refreshAll();
+
+// رجّعني لمكاني: آخر محاضرة اشتغلت عليها، أو أول محاضرة مش خلصت
+setTimeout(() => {
+  const cur = pickCurrent();
+  if (cur){
+    spot(cur.id);
+    toast(`رجعناك لمكانك: ${cur.id}. ${cur.t}`);
+  }
+}, 500);
+
+/* =====================================================================
+   بوابات المواد — Community Medicine (20%) & Quality in HE (Elective 3)
+   Zero-mutation state, completely isolated from Psychiatry localStorage.
+   ===================================================================== */
+(() => {
+  const CAMP_TAB_KEY = 'sem3_active_camp_v1';
+  const toFileUrl = p => 'file:///' + encodeURI(p.replace(/\\/g, '/')).replace(/#/g, '%23').replace(/\?/g, '%3F');
+  const CHECK_SVG = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  const MINI_CAMPS = {
+    comm: {
+      storageKey: 'comm_camp_2027_v2',
+      paneId: 'pane-comm',
+      tabPctId: 'tabCommPct',
+      heroClass: '',
+      title: '👥 الكوميونيتي — Community Medicine',
+      sub: '20% من امتحان 4/1 الساعة 10:00 · أسئلة الكتاب (غير محلولة) + الهاند أوت',
+      items: [
+        { id:'c1', n:'1', title:'فيديو حل الكومبليت والريتن (Community 1)', sub:'Dr Smart · 13 MB · على جهازك', btn:'▶ افتح الفيديو', url:toFileUrl('E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/14 - Day 4 - Community 1.mp4') },
+        { id:'c3', n:'2', title:'بنك أسئلة الكتاب — غير محلول (25 MCQ + 6 + 4 + 10)', sub:'ص 79–85 · اختبر نفسك', btn:'📄 افتح PDF', url:toFileUrl('E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/Community Medicine/Community_Medicine_Question_Bank_Practice.pdf') },
+        { id:'c4', n:'3', title:'مذكرة الشرح المختصرة — بدون حشو (9 صفحات · Data Team 62)', sub:'مضغوطة من 24 صفحة لـ 9 صفحات بنفس تصميم السيكاتري', btn:'📄 افتح PDF', url:toFileUrl('E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/Community Medicine/Community_Medicine_Study_Note.pdf') },
+        { id:'c6', n:'4', title:'زيادات Dr Smart في الريتن (صفحتان فقط)', sub:'Barriers (5 أنواع) + Counseling (GATHER)', btn:'📄 افتح PDF', url:toFileUrl('E:/01_Study/Semester 3/Phsychatry/Dr Smart/Revision Camp/Community Medicine/Dr_Smart_Community_Written_Extras_p6-7.pdf') },
+      ]
+    },
+    qual: {
+      storageKey: 'qual_camp_2027_v2',
+      paneId: 'pane-qual',
+      tabPctId: 'tabQualPct',
+      heroClass: 'qual',
+      title: '✅ الكواليتي — Quality in HE (Elective 3)',
+      sub: 'نجاح وسقوط · MCQ · الاثنين 4/1 الساعة 12:30',
+      items: [
+        { id:'q1', n:'1', title:'مذكرة الشرح الشاملة — خط أكبر + تفصيص المصطلحات بالأخضر (17 صفحة)', sub:'بدون حشو أو History · شاملة النص + جداول ومقارنات الصور', btn:'📄 افتح PDF', url:toFileUrl('E:/01_Study/Semester 3/Quality in HE/Quality_in_HE_Study_Note.pdf') },
+        { id:'q2', n:'2', title:'أسئلة الكتاب — غير محلولة (110 MCQ)', sub:'د. مصطفى عبدالناصر ص 51–70 · مفتاح الإجابات في الآخر', btn:'📄 افتح PDF', url:toFileUrl('E:/01_Study/Semester 3/Quality in HE/Quality_in_HE_MCQ_Bank_Practice.pdf') },
+        { id:'q3', n:'3', title:'سلايدات المحاضرات المجمّعة (1–12)', sub:'291 صفحة · مرجع عند اللزوم فقط', btn:'📄 افتح PDF', url:toFileUrl('E:/01_Study/Semester 3/Quality in HE/Quality-in-HE-Lectures-1-12-Merged.pdf') },
+        { id:'q4', n:'4', title:'محاضرة المراجعة الأونلاين', sub:'لسه ميعادها متحددش — تابع قناة الدفعة', btn:'🔗 تليجرام', url:'https://t.me/c/4481443178/2198', ext:true },
+      ]
+    }
+  };
+
+  const loadSt = (key) => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || 'null');
+      if (raw && typeof raw === 'object') {
+        const clean = {};
+        for (const [k, v] of Object.entries(raw)) clean[k] = !!v;
+        return clean;
+      }
+    } catch {}
+    try {
+      if (window.name && window.name.startsWith('DT62_TRACKER:')) {
+        const bag = JSON.parse(window.name.slice(13)) || {};
+        if (bag[key] && typeof bag[key] === 'object') {
+          const clean = {};
+          for (const [k, v] of Object.entries(bag[key])) clean[k] = !!v;
+          return clean;
+        }
+      }
+    } catch {}
+    return {};
+  };
+  const saveSt = (key, st) => {
+    try { localStorage.setItem(key, JSON.stringify(st)); } catch {}
+    try {
+      let bag = {};
+      if (window.name && window.name.startsWith('DT62_TRACKER:')) bag = JSON.parse(window.name.slice(13)) || {};
+      bag[key] = st;
+      window.name = 'DT62_TRACKER:' + JSON.stringify(bag);
+    } catch {}
+  };
+  const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function renderMini(id){
+    const camp = MINI_CAMPS[id];
+    const pane = document.getElementById(camp.paneId);
+    const st = loadSt(camp.storageKey);
+    const total = camp.items.length;
+    const done = camp.items.filter(it => st[it.id]).length;
+    const pct = total ? Math.round(done / total * 100) : 0;
+    const pctEl = document.getElementById(camp.tabPctId);
+    if (pctEl) pctEl.textContent = pct + '%';
+
+    const rowsHtml = camp.items.map(it => {
+      const ok = !!st[it.id];
+      return `
+        <div class="srow ${ok?'done':''}">
+          <button class="sck" type="button" data-camp="${id}" data-item="${escHtml(it.id)}" aria-pressed="${ok}" aria-label="تم">${CHECK_SVG}</button>
+          <div class="smeta">
+            <div class="stitle">${escHtml(it.n)}. ${escHtml(it.title)}</div>
+            <div class="ssub">${escHtml(it.sub)}</div>
+          </div>
+          <a class="sopen ${it.ext?'ext':''}" href="${escHtml(it.url)}" target="_blank" rel="noopener">${escHtml(it.btn)}</a>
+        </div>`;
+    }).join('');
+
+    pane.innerHTML = `
+      <section class="mcamp-hero ${camp.heroClass}">
+        <div>
+          <h1>${camp.title}</h1>
+          <p>${camp.sub}</p>
+        </div>
+        <div class="mcamp-stat"><b>${pct}%</b><small>${done} / ${total}</small></div>
+      </section>
+      <div class="sbar"><i style="width:${pct}%"></i></div>
+      <div class="slist">${rowsHtml}</div>
+      <div class="mcamp-actions">
+        <button class="btn danger" type="button" data-reset-camp="${id}">🗑 تصفير علامات المادة</button>
+      </div>`;
+  }
+
+  function syncPsychTabPct(){
+    const kW = parseInt((document.getElementById('kW') || {}).textContent) || 0;
+    const kS = parseInt((document.getElementById('kS') || {}).textContent) || 0;
+    const kQ = parseInt((document.getElementById('kQ') || {}).textContent) || 0;
+    const el = document.getElementById('tabPsychPct');
+    if (el) el.textContent = Math.round((kW + kS + kQ) / 3) + '%';
+  }
+
+  function setCamp(which){
+    if (!['psych', 'comm', 'qual'].includes(which)) which = 'psych';
+    document.querySelectorAll('.ctab').forEach(b => {
+      const on = b.dataset.camp === which;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.getElementById('pane-psych').hidden = which !== 'psych';
+    document.getElementById('pane-comm').hidden  = which !== 'comm';
+    document.getElementById('pane-qual').hidden  = which !== 'qual';
+    try { localStorage.setItem(CAMP_TAB_KEY, which); } catch {}
+    syncPsychTabPct();
+  }
+
+  document.addEventListener('click', e => {
+    const tab = e.target.closest('.ctab');
+    if (tab) { setCamp(tab.dataset.camp); return; }
+
+    const ck = e.target.closest('.sck[data-camp]');
+    if (ck) {
+      const cid = ck.dataset.camp, iid = ck.dataset.item;
+      const camp = MINI_CAMPS[cid];
+      const st = loadSt(camp.storageKey);
+      saveSt(camp.storageKey, { ...st, [iid]: !st[iid] });
+      renderMini(cid);
+      return;
+    }
+
+    const rst = e.target.closest('[data-reset-camp]');
+    if (rst) {
+      const cid = rst.dataset.resetCamp;
+      if (confirm('متأكد إنك عايز تصفر علامات المادة دي؟')) {
+        saveSt(MINI_CAMPS[cid].storageKey, {});
+        renderMini(cid);
+        toast('اتصفرت علامات المادة');
+      }
+    }
+  });
+
+  // Update Psychiatry tab badge when user clicks inside Psychiatry tracker
+  document.getElementById('pane-psych').addEventListener('click', () => setTimeout(syncPsychTabPct, 60));
+
+  renderMini('comm');
+  renderMini('qual');
+  syncPsychTabPct();
+  let savedTab = 'psych';
+  try { savedTab = localStorage.getItem(CAMP_TAB_KEY) || 'psych'; } catch {}
+  setCamp(savedTab);
+})();
+</script>
+</body>
+</html>
