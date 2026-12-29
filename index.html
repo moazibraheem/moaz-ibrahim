@@ -288,22 +288,26 @@
   footer strong { color: var(--navy); }
 
   /* Lightbox Modal */
+  html.modal-open, body.modal-open { overflow: hidden !important; overscroll-behavior: none !important; }
   .modal {
     position: fixed; inset: 0; background: rgba(15, 23, 42, .86);
     display: none; align-items: center; justify-content: center;
     padding: 20px; z-index: 100; backdrop-filter: blur(4px);
+    overscroll-behavior: contain;
   }
   .modal.show { display: flex; }
   .modal-inner {
     background: #fff; border-radius: 18px; max-width: 1120px; max-height: 92vh;
     width: 100%; overflow: hidden; display: flex; flex-direction: column;
+    overscroll-behavior: contain;
   }
   .modal-head {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     padding: 12px 16px; background: var(--gold-soft); border-bottom: 1.5px solid var(--line);
+    flex-shrink: 0;
   }
   .modal-head strong { color: var(--navy); font-size: 14.5px; font-family: "Alexandria", sans-serif; }
-  .modal-body { overflow: auto; background: #0f172a; padding: 14px; text-align: center; }
+  .modal-body { overflow: auto; background: #0f172a; padding: 14px; text-align: center; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .modal-body img { max-width: 100%; height: auto; border-radius: 8px; }
 
   @media (max-width: 960px) {
@@ -637,8 +641,8 @@
           </div>
         </article>
         <article class="g-card" data-cat="psych">
-          <div class="peek light" onclick="openModal('assets/selected/psych_theory_highlighted.png', 'Psychiatry Theory MCQ — معاينة')">
-            <img src="assets/selected/psych_theory_highlighted.png" alt="Psychiatry PDF"><span class="zoom-hint">🔍</span>
+          <div class="peek light" onclick="openEmbed('pdfs/Psychiatry_Theory_MCQ.pdf#toolbar=0&navpanes=0', 'Psychiatry Theory MCQ — الملف كامل (63 صفحة)')">
+            <img src="assets/selected/psych_theory_highlighted.png" alt="Psychiatry PDF"><span class="zoom-hint">📄 عرض كامل</span>
           </div>
           <div class="g-body">
             <h3>Psychiatry Theory MCQ — مذكرة PDF</h3>
@@ -646,8 +650,8 @@
           </div>
         </article>
         <article class="g-card" data-cat="anatomy">
-          <div class="peek light" onclick="openModal('assets/final_picks/anatomy_urinary_p26.png', 'Anatomy Urinary — معاينة')">
-            <img src="assets/final_picks/anatomy_urinary_p26.png" alt="Anatomy Urinary PDF"><span class="zoom-hint">🔍</span>
+          <div class="peek light" onclick="openEmbed('pdfs/Anatomy_Urinary.pdf#toolbar=0&navpanes=0', 'Anatomy Urinary — الملف كامل')">
+            <img src="assets/final_picks/anatomy_urinary_p26.png" alt="Anatomy Urinary PDF"><span class="zoom-hint">📄 عرض كامل</span>
           </div>
           <div class="g-body">
             <h3>Anatomy Urinary — مذكرة PDF</h3>
@@ -655,8 +659,8 @@
           </div>
         </article>
         <article class="g-card" data-cat="anatomy">
-          <div class="peek light" onclick="openModal('assets/final_picks/embryo_urinary_p20.png', 'Embryology Urinary — معاينة')">
-            <img src="assets/final_picks/embryo_urinary_p20.png" alt="Embryology Urinary PDF"><span class="zoom-hint">🔍</span>
+          <div class="peek light" onclick="openEmbed('pdfs/Embryo_Urinary.pdf#toolbar=0&navpanes=0', 'Embryology Urinary — الملف كامل')">
+            <img src="assets/final_picks/embryo_urinary_p20.png" alt="Embryology Urinary PDF"><span class="zoom-hint">📄 عرض كامل</span>
           </div>
           <div class="g-body">
             <h3>Embryology Urinary — مذكرة PDF</h3>
@@ -790,23 +794,30 @@
       c.classList.toggle('hidden', !(cat === 'all' || c.dataset.cat === cat));
     });
   }
+  function lockBodyScroll(lock) {
+    document.documentElement.classList.toggle('modal-open', lock);
+    document.body.classList.toggle('modal-open', lock);
+  }
   function openModal(src, title) {
     const body = document.getElementById('mBody');
     body.style.padding = '14px';
     body.innerHTML = `<img src="${src}" alt="${title || 'Preview'}" style="max-width:100%;height:auto;border-radius:8px;">`;
     document.getElementById('mTitle').textContent = title || 'عرض العمل';
     document.getElementById('modal').classList.add('show');
+    lockBodyScroll(true);
   }
   function openEmbed(url, title) {
     const body = document.getElementById('mBody');
     body.style.padding = '0';
-    body.innerHTML = `<iframe src="${url}" title="${title || 'Preview'}" style="width:100%;height:82vh;border:none;background:#fff;display:block;"></iframe>`;
+    body.innerHTML = `<iframe src="${url}" title="${title || 'Preview'}" style="width:100%;height:82vh;border:none;background:#fff;display:block;overscroll-behavior:contain;"></iframe>`;
     document.getElementById('mTitle').textContent = title || 'معاينة حية';
     document.getElementById('modal').classList.add('show');
+    lockBodyScroll(true);
   }
   function closeModal() {
     document.getElementById('modal').classList.remove('show');
     document.getElementById('mBody').innerHTML = '';
+    lockBodyScroll(false);
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
