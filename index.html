@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معاذ إبراهيم أحمد — Portfolio &amp; CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef3f8;
+    --surface: #ffffff;
+    --soft: #f6f9fc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #d9e2ec;
+    --primary: #0f4c81;
+    --primary-dark: #0a3459;
+    --teal: #0f766e;
+    --teal-soft: #e6f6f4;
+    --wa: #16a34a;
+    --wa-dark: #15803d;
+    --chip: #e8f1fa;
+    --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    padding: 18px 14px 52px;
+  }
+  html[lang="en"] body {
+    font-family: "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.55;
+  }
+
+  /* Sticky Topbar */
+  .topbar {
+    max-width: 1120px;
+    margin: 0 auto 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 16px;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.05);
+    position: sticky;
+    top: 10px;
+    z-index: 40;
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--wa);
+    box-shadow: 0 0 0 3px rgba(22,163,74,0.2);
+    display: inline-block;
+  }
+  .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--soft);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: #b4c6dc; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-wa { background: var(--wa); color: #fff; border-color: var(--wa); }
+  .btn-wa:hover { background: var(--wa-dark); }
+
+  /* Sheet */
+  .sheet {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #082947 0%, #0f4c81 52%, #0f766e 100%);
+    color: #fff;
+    padding: 40px 44px 36px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 30px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    top: -120px;
+    inset-inline-end: -90px;
+    pointer-events: none;
+  }
+  .avatar {
+    width: 164px;
+    height: 164px;
+    border-radius: 26px;
+    object-fit: cover;
+    object-position: center top;
+    border: 4px solid rgba(255,255,255,0.92);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.28);
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-body { position: relative; z-index: 1; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 34px; font-weight: 800; line-height: 1.22; margin-bottom: 6px; }
+  .hero .subtitle { font-size: 15.5px; color: #e0f2fe; margin-bottom: 14px; max-width: 720px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .hero-tag {
+    font-size: 12.5px;
+    background: rgba(255,255,255,0.12);
+    padding: 4px 11px;
+    border-radius: 8px;
+    color: #f8fafc;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-ghost-light {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border-color: rgba(255,255,255,0.34);
+  }
+  .btn-ghost-light:hover { background: rgba(255,255,255,0.22); }
+
+  /* Content */
+  .container { padding: 34px 42px 40px; }
+  section { margin-bottom: 38px; }
+  section:last-child { margin-bottom: 0; }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--chip);
+  }
+  .sec-head h2 { font-size: 21px; font-weight: 800; color: var(--primary); }
+  .sec-head p { font-size: 13px; color: var(--muted); }
+
+  .approach {
+    background: linear-gradient(135deg, #f6faff 0%, #f0faf9 100%);
+    border: 1px solid #cce3f6;
+    border-inline-start: 5px solid var(--teal);
+    border-radius: 14px;
+    padding: 18px 22px;
+    font-size: 14.5px;
+    color: #1e293b;
+  }
+
+  /* Filter Buttons */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .filter-btn {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--soft);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .filter-btn:hover { color: var(--primary); border-color: #b4cbe4; }
+  .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* UNIFORM COMPACT PEEK CARDS (zero bottom gap, click = full page!) */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(15, 76, 129, 0.1);
+    border-color: #b4cbe4;
+  }
+  .project-card.hidden { display: none; }
+  .project-card.wide { grid-column: 1 / -1; }
+
+  .peek-box {
+    position: relative;
+    width: 100%;
+    height: 235px;
+    overflow: hidden;
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+    cursor: zoom-in;
+    flex-shrink: 0;
+  }
+  .peek-box.light { background: #f2f5f9; }
+  .peek-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .peek-box:hover img { transform: scale(1.035); }
+  .peek-fade {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 54px;
+    background: linear-gradient(to top, rgba(15,23,42,0.55), transparent);
+    pointer-events: none;
+  }
+  .zoom-hint {
+    position: absolute;
+    bottom: 10px;
+    inset-inline-end: 10px;
+    background: rgba(15,23,42,0.82);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .project-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--primary);
+    display: inline-block;
+    width: fit-content;
+  }
+  .badge-teal { background: var(--teal-soft); color: var(--teal); }
+  .badge-dark { background: #e2e8f0; color: #1e293b; }
+  .badge-green { background: #e8f8ee; color: #15803d; }
+  .project-body h3 { font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .project-body p { font-size: 13px; color: var(--muted); flex: 1; }
+  .mini-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .mini-tag {
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--soft);
+    color: #334155;
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  /* 4 Bots Visual Strip */
+  .bots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .bot-card {
+    background: linear-gradient(135deg, #0b1e33 0%, #11304f 100%);
+    color: #f8fafc;
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid #1e4268;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .bot-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(94, 234, 212, 0.14);
+    border: 1px solid rgba(94, 234, 212, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+  }
+  .bot-card h3 { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .bot-card p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 8px; }
+  .bot-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .bot-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: #99f6e4;
+  }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skill-card {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .skill-card h3 { font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 14px; }
+  .meter { margin-bottom: 12px; }
+  .meter:last-child { margin-bottom: 0; }
+  .meter-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+  .bar { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary) 0%, var(--teal) 100%); }
+
+  /* Education & Languages */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .info-card {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .info-card h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 4px; }
+  .info-card .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .lang-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+  .lang-row:last-child { border-bottom: none; }
+
+  /* Footer CTA */
+  .cta-box {
+    background: linear-gradient(135deg, #eef6ff 0%, #eafaf1 100%);
+    border: 1px solid #c5dff5;
+    border-radius: 16px;
+    padding: 22px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .cta-box h3 { font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+  .cta-box p { font-size: 13.5px; color: var(--muted); }
+  .foot-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px; }
+
+  /* Lightbox Modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 15, 28, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 100;
+  }
+  .modal.open { display: flex; }
+  .modal-inner {
+    max-width: 1040px;
+    max-height: 92vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .modal img {
+    max-width: 100%;
+    max-height: 84vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    background: #fff;
+  }
+  .modal-cap { color: #e2e8f0; font-size: 14px; font-weight: 600; text-align: center; }
+  .modal-close {
+    position: absolute;
+    top: -12px;
+    inset-inline-end: -6px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+
+  .modal-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .modal-nav button {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-nav button:hover { background: rgba(255,255,255,0.28); }
+  .modal-nav span { color: #e2e8f0; font-size: 13px; font-weight: 600; min-width: 72px; text-align: center; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 28px 22px; }
+    .avatar { margin: 0 auto; width: 140px; height: 140px; }
+    .hero-tags, .hero-actions { justify-content: center; }
+    .container { padding: 24px 18px 30px; }
+    .projects-grid, .bots-grid, .skills-grid, .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 12px; }
+    .topbar, .filters, .zoom-hint, .peek-fade, .hero-actions, .cta-box, .foot-note, .modal { display: none !important; }
+    .sheet { border: none; border-radius: 0; box-shadow: none; max-width: 100%; }
+    .hero, .bot-card, .bar-fill, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .project-card, .bot-card, .skill-card, .info-card { break-inside: avoid; }
+    .project-card.hidden { display: flex !important; }
+    .peek-box {
+      height: auto !important;
+      overflow: visible !important;
+      padding: 10px;
+      background: #f6f8fb !important;
+    }
+    .peek-box img {
+      width: 100% !important;
+      height: auto !important;
+      max-height: 460px;
+      object-fit: contain !important;
+      margin: 0 auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Controls -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <span class="live-dot"></span>
+      <span data-ar="معاذ إبراهيم — متاح لمشاريع العمل الحر" data-en="Moaz Ibrahim — Available for Freelance">معاذ إبراهيم — متاح لمشاريع العمل الحر</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="langBtn" onclick="toggleLang()">English</button>
+      <button class="btn btn-primary" onclick="window.print()" data-ar="حفظ / طباعة PDF" data-en="Save / Print PDF">حفظ / طباعة PDF</button>
+      <a class="btn btn-wa" href="https://wa.me/201109193323" target="_blank" rel="noopener" data-ar="واتساب مباشر" data-en="WhatsApp">واتساب مباشر</a>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <!-- Hero -->
+    <header class="hero">
+      <img class="avatar" src="assets/moaz_avatar.jpg" alt="Moaz Ibrahim Ahmed Ahmed">
+      <div class="hero-body">
+        <div class="pill">
+          <span class="live-dot"></span>
+          <span data-ar="كلية الطب &bull; جامعة الأزهر بالقاهرة" data-en="Faculty of Medicine &bull; Al-Azhar University, Cairo">كلية الطب &bull; جامعة الأزهر بالقاهرة</span>
+        </div>
+        <h1 data-ar="معاذ إبراهيم أحمد أحمد" data-en="Moaz Ibrahim Ahmed Ahmed">معاذ إبراهيم أحمد أحمد</h1>
+        <p class="subtitle"
+           data-ar="أقود تصميم وإنتاج المذكرات وبنوك الأسئلة الطبية (Data Team 62)، ومتتبع معسكرات المراجعة التفاعلي، وكروت Anki، وبوتات وأنظمة الأتمتة (Python / Telegram / WhatsApp / n8n)، وتعديل ميديا المحاضرات وإدارة السوشيال ميديا."
+           data-en="I lead the design and production of medical booklets &amp; question banks (Data Team 62), the interactive Revision Camp tracker, Anki decks, automation bots (Python / Telegram / WhatsApp / n8n), lecture media edits, and social media management.">
+          أقود تصميم وإنتاج المذكرات وبنوك الأسئلة الطبية (Data Team 62)، ومتتبع معسكرات المراجعة التفاعلي، وكروت Anki، وبوتات وأنظمة الأتمتة (Python / Telegram / WhatsApp / n8n)، وتعديل ميديا المحاضرات وإدارة السوشيال ميديا.
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag" data-ar="📍 القاهرة، مصر (ريموت)" data-en="📍 Cairo, Egypt (Remote)">📍 القاهرة، مصر (ريموت)</span>
+          <span class="hero-tag" dir="ltr">📱 +20 110 919 3323</span>
+          <span class="hero-tag" data-ar="🌐 عربي (أم) &bull; إنجليزي B1–B2" data-en="🌐 Arabic (Native) &bull; English B1–B2">🌐 عربي (أم) &bull; إنجليزي B1–B2</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-wa" href="https://wa.me/201109193323" target="_blank" rel="noopener" data-ar="تواصل الآن عبر واتساب" data-en="Chat on WhatsApp">تواصل الآن عبر واتساب</a>
+          <a class="btn btn-ghost-light" href="#showcase" data-ar="تصفّح الأعمال المختارة" data-en="Browse Selected Works">تصفّح الأعمال المختارة</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Work Approach -->
+      <section>
+        <div class="approach"
+             data-ar="<strong>كيف أشتغل؟</strong> أنا اللي بقود المشروع والتصميم والمراجعة بنفسي من البداية للنهاية، وأستعين بالذكاء الاصطناعي كأداة مساعدة تسرّع الإنتاج وتديك نتيجة منظمة وعملية وجاهزة للاستخدام فوراً."
+             data-en="<strong>How I work:</strong> I lead every project, visual layout, and quality review myself end-to-end, using AI as a supporting productivity tool to deliver clean, ready-to-use results faster.">
+          <strong>كيف أشتغل؟</strong> أنا اللي بقود المشروع والتصميم والمراجعة بنفسي من البداية للنهاية، وأستعين بالذكاء الاصطناعي كأداة مساعدة تسرّع الإنتاج وتديك نتيجة منظمة وعملية وجاهزة للاستخدام فوراً.
+        </div>
+      </section>
+
+      <!-- Selected Projects Gallery (Uniform Compact Peek + Click for Full Page!) -->
+      <section id="showcase">
+        <div class="sec-head">
+          <div>
+            <h2 data-ar="الأعمال المختارة (اضغط على أي صورة لعرض الصفحة كاملة)" data-en="Selected Works (Click any preview for full page)">الأعمال المختارة (اضغط على أي صورة لعرض الصفحة كاملة)</h2>
+            <p data-ar="كل كارت يعرض جزء مرتب من العمل — والضغط يفتح النسخة الكاملة بدقة عالية" data-en="Uniform compact previews — click any card to open the full uncropped page">كل كارت يعرض جزء مرتب من العمل — والضغط يفتح النسخة الكاملة بدقة عالية</p>
+          </div>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterProjects('all', this)" data-ar="الكل" data-en="All">الكل</button>
+          <button class="filter-btn" onclick="filterProjects('camp', this)" data-ar="Revision Camp HTML" data-en="Revision Camp HTML">Revision Camp HTML</button>
+          <button class="filter-btn" onclick="filterProjects('psych', this)" data-ar="Psychiatry (نظري وعملي)" data-en="Psychiatry">Psychiatry (نظري وعملي)</button>
+          <button class="filter-btn" onclick="filterProjects('anatomy', this)" data-ar="Anatomy &amp; Embryology" data-en="Anatomy &amp; Embryology">Anatomy &amp; Embryology</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 1A. Course Revision Camp HTML (Top) -->
+          <article class="project-card" data-cat="camp">
+            <div class="peek-box" onclick="openModal('assets/selected/camp_tracker.png', 'Course Revision Camp Tracker — Top Dashboard')">
+              <img src="assets/selected/camp_tracker.png" alt="Course Revision Camp Tracker Top">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 عرض كاملة" data-en="🔍 Full View">🔍 عرض كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="معسكر السيكاتري &bull; الواجهة العلوية" data-en="Revision Camp &bull; Top View">معسكر السيكاتري &bull; الواجهة العلوية</span>
+              <h3 data-ar="Revision Camp Tracker — لوحة التقدم" data-en="Revision Camp Tracker — Progress Dashboard">Revision Camp Tracker — لوحة التقدم</h3>
+              <p data-ar="ملف HTML واحد RTL بوضع ليلي، عدّادات دائرية موزونة (سماع / مذاكرة / حل)، ومتابعة الإنجاز اليومي."
+                 data-en="Single-file dark-mode RTL tracker with weighted circular gauges (Watch / Study / Solve) and daily progress chart.">
+                ملف HTML واحد RTL بوضع ليلي، عدّادات دائرية موزونة (سماع / مذاكرة / حل)، ومتابعة الإنجاز اليومي.
+              </p>
+            </div>
+          </article>
+
+          <!-- 1B. Course Revision Camp HTML (Lower Section) -->
+          <article class="project-card" data-cat="camp">
+            <div class="peek-box" onclick="openModal('assets/v3/camp_lower.png', 'Course Revision Camp Tracker — Lecture Cards &amp; Controls')">
+              <img src="assets/v3/camp_lower.png" alt="Course Revision Camp Tracker Lower">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 عرض كاملة" data-en="🔍 Full View">🔍 عرض كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="معسكر السيكاتري &bull; الجزء السفلي" data-en="Revision Camp &bull; Lectures View">معسكر السيكاتري &bull; الجزء السفلي</span>
+              <h3 data-ar="Revision Camp Tracker — كروت المحاضرات والفلاتر" data-en="Revision Camp Tracker — Lecture Cards &amp; Filters">Revision Camp Tracker — كروت المحاضرات والفلاتر</h3>
+              <p data-ar="عرض تفصيلي للمحاضرات مع أزرار الفيديو والملف والكويزات، فلاتر سريعة، وتقييم صعوبة ووزن كل محاضرة."
+                 data-en="Detailed lecture cards with Video/PDF/Quiz triggers, instant filters, difficulty badges, and weighted completion boxes.">
+                عرض تفصيلي للمحاضرات مع أزرار الفيديو والملف والكويزات، فلاتر سريعة، وتقييم صعوبة ووزن كل محاضرة.
+              </p>
+            </div>
+          </article>
+
+          <!-- 1C. Medical Research MindMap Guide (Interactive HTML) -->
+          <article class="project-card wide" data-cat="camp">
+            <div class="peek-box" style="height:260px;" onclick="openModal('assets/research_mindmap_preview.png', 'الدليل الشامل للبحث العلمي والمراجعة المنهجية — 35 محاضرة')">
+              <img src="assets/research_mindmap_preview.png" alt="Complete Medical Research Systematic Review Guide">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 عرض الشاشة كاملة" data-en="🔍 View Full Screen">🔍 عرض الشاشة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="موقع وتطبيق تفاعلي &bull; Research Guide" data-en="Interactive HTML &bull; Research Guide">موقع وتطبيق تفاعلي &bull; Research Guide</span>
+              <h3 data-ar="الدليل الشامل للبحث العلمي والمراجعة المنهجية (4 مراحل / 35 محاضرة)" data-en="Complete Medical Research &amp; Systematic Review Guide (35 Lectures)">الدليل الشامل للبحث العلمي والمراجعة المنهجية (4 مراحل / 35 محاضرة)</h3>
+              <p data-ar="دليل ويب تفاعلي بملف HTML واحد ووضع ليلي، فيه شريط بحث لحظي، متابعة تقدم، قائمة جانبية، خرائط ذهنية، وملاحظات وأدوات."
+                 data-en="Single-file dark-mode RTL interactive guide featuring live search, progress tracking, sidebar TOC, mind maps, notes, and tools.">
+                دليل ويب تفاعلي بملف HTML واحد ووضع ليلي، فيه شريط بحث لحظي، متابعة تقدم، قائمة جانبية، خرائط ذهنية، وملاحظات وأدوات.
+              </p>
+            </div>
+          </article>
+
+          <!-- 1D. Psychiatry Interactive Quiz App (HTML) -->
+          <article class="project-card" data-cat="camp">
+            <div class="peek-box light" onclick="openModal('assets/quizzes/psych_quiz_app.png', 'Psychiatry Quiz App — Interactive HTML')">
+              <img src="assets/quizzes/psych_quiz_app.png" alt="Psychiatry Interactive Quiz App HTML">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 عرض الشاشة كاملة" data-en="🔍 View Full Screen">🔍 عرض الشاشة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge" data-ar="كويز HTML تفاعلي" data-en="Interactive HTML Quiz">كويز HTML تفاعلي</span>
+              <h3 data-ar="Psychiatry Interactive Quiz App (بنك الأسئلة الإضافية)" data-en="Psychiatry Interactive Quiz App">Psychiatry Interactive Quiz App (بنك الأسئلة الإضافية)</h3>
+              <p data-ar="تطبيق كويز تفاعلي بدون سيرفر مع فلاتر الأقسام، تصحيح فوري، حفظ التقدم تلقائياً، وتصدير النتيجة."
+                 data-en="Offline interactive quiz app with section filters, instant grading, auto-save, and score export.">
+                تطبيق كويز تفاعلي بدون سيرفر مع فلاتر الأقسام، تصحيح فوري، حفظ التقدم تلقائياً، وتصدير النتيجة.
+              </p>
+            </div>
+          </article>
+
+          <!-- 1E. Qmaker Theory Quiz (HTML) -->
+          <article class="project-card" data-cat="camp">
+            <div class="peek-box" onclick="openModal('assets/quizzes/qmaker_theory_quiz.png', 'Qmaker Theory Quiz — Interactive HTML')">
+              <img src="assets/quizzes/qmaker_theory_quiz.png" alt="Qmaker Theory Quiz HTML">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 عرض الشاشة كاملة" data-en="🔍 View Full Screen">🔍 عرض الشاشة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-dark" data-ar="Qmaker &bull; HTML تفاعلي" data-en="Qmaker &bull; Interactive HTML">Qmaker &bull; HTML تفاعلي</span>
+              <h3 data-ar="Qmaker Interactive Quiz Engine (كويزات تيم الداتا)" data-en="Qmaker Interactive Quiz Engine">Qmaker Interactive Quiz Engine (كويزات تيم الداتا)</h3>
+              <p data-ar="واجهة كويزات تفاعلية متقدمة بملف HTML واحد لتدريب الطلاب على أسئلة النظري والعملي بسرعة."
+                 data-en="Single-file interactive quiz engine built for medical students to drill Theory &amp; Practical questions.">
+                واجهة كويزات تفاعلية متقدمة بملف HTML واحد لتدريب الطلاب على أسئلة النظري والعملي بسرعة.
+              </p>
+            </div>
+          </article>
+
+          <!-- LIVE SITE 1: Psychiatry 62 -->
+          <article class="project-card" data-cat="camp">
+            <div class="peek-box" onclick="openModal('assets/live_sites/psych62_vercel.png', 'Psychiatry 62 — محطات العملي')">
+              <img src="assets/live_sites/psych62_vercel.png" alt="Psychiatry 62 Live Site">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 عرض الشاشة كاملة" data-en="🔍 View Full Screen">🔍 عرض الشاشة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="منصة تفاعلية &bull; Data Team 62" data-en="Interactive Platform &bull; Data Team 62">منصة تفاعلية &bull; Data Team 62</span>
+              <h3>Psychiatry 62 — محطات العملي</h3>
+              <p data-ar="منصة عملي السيكاتري (39 محطة صور، 8 محاور، تغطية الإجابات، وتتبع التقدم)."
+                 data-en="Psychiatry 62 practical platform (39 image stations, 8 axes, answer reveals, and progress tracking).">
+                منصة عملي السيكاتري (39 محطة صور، 8 محاور، تغطية الإجابات، وتتبع التقدم).
+              </p>
+            </div>
+          </article>
+
+          <!-- LIVE SITE 2: Deutsch 62 Hub -->
+          <article class="project-card" data-cat="camp">
+            <div class="peek-box" onclick="openModal('assets/live_sites/deutsch_hub.png', 'Deutsch 62 — A1 Interactive Study Hub')">
+              <img src="assets/live_sites/deutsch_hub.png" alt="Deutsch 62 Live Site">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 عرض الشاشة كاملة" data-en="🔍 View Full Screen">🔍 عرض الشاشة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="منصة تفاعلية &bull; Full-Stack" data-en="Interactive Platform &bull; Full-Stack">منصة تفاعلية &bull; Full-Stack</span>
+              <h3>Deutsch 62 — A1 Interactive Study Hub</h3>
+              <p data-ar="منصة تعلم ألماني A1 (8 أيام، صوتيات عصبية حقيقية، مشغل محادثات ملء الشاشة، SRS، وبوت Telegram Mini App)."
+                 data-en="German A1 learning hub (8 days, neural TTS audio, fullscreen dialogue player, SRS, and Telegram Mini App bot).">
+                منصة تعلم ألماني A1 (8 أيام، صوتيات عصبية حقيقية، مشغل محادثات ملء الشاشة، SRS، وبوت Telegram Mini App).
+              </p>
+            </div>
+          </article>
+
+          <!-- LIVE SITE 3: Azhar Research Team -->
+          <article class="project-card" data-cat="camp">
+            <div class="peek-box" onclick="openModal('assets/live_sites/azhar_research_team.png', 'Azhar Research Team')">
+              <img src="assets/live_sites/azhar_research_team.png" alt="Azhar Research Team Live Site">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 عرض الشاشة كاملة" data-en="🔍 View Full Screen">🔍 عرض الشاشة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="منصة تعليمية &bull; Full-Stack" data-en="Educational Platform &bull; Full-Stack">منصة تعليمية &bull; Full-Stack</span>
+              <h3>Azhar Research Team</h3>
+              <p data-ar="منصة فريق البحث العلمي بجامعة الأزهر مع تسجيل دخول موثّق بالبوت، لوحة إدارة ديناميكية بصلاحيات، وكويز Mini App."
+                 data-en="Al-Azhar Research Team platform with Telegram-verified auth, dynamic RBAC admin dashboard, and Mini App quiz.">
+                منصة فريق البحث العلمي بجامعة الأزهر مع تسجيل دخول موثّق بالبوت، لوحة إدارة ديناميكية بصلاحيات، وكويز Mini App.
+              </p>
+            </div>
+          </article>
+
+          <!-- LIVE SITE 4: Telegram Agent Hub -->
+          <article class="project-card" data-cat="camp">
+            <div class="peek-box" onclick="openModal('assets/live_sites/telegram_agent_hub.png', 'Telegram Agent Hub')">
+              <img src="assets/live_sites/telegram_agent_hub.png" alt="Telegram Agent Hub Live Site">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 عرض الشاشة كاملة" data-en="🔍 View Full Screen">🔍 عرض الشاشة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="أتمتة وبوتات &bull; Live Web App" data-en="Automation &amp; Bots &bull; Live Web App">أتمتة وبوتات &bull; Live Web App</span>
+              <h3>Telegram Agent Hub</h3>
+              <p data-ar="لوحة تحكم ويب لإدارة وكلاء وبوتات تيليجرام، تنظيم الأوامر، وربط سير العمل التلقائي."
+                 data-en="Web dashboard for managing Telegram agent bots, organizing commands, and automating workflows.">
+                لوحة تحكم ويب لإدارة وكلاء وبوتات تيليجرام، تنظيم الأوامر، وربط سير العمل التلقائي.
+              </p>
+            </div>
+          </article>
+
+          <!-- LIVE SITE 5: Renal 100 Questions Quiz -->
+          <article class="project-card" data-cat="camp">
+            <div class="peek-box" onclick="openModal('assets/live_sites/renal_100_quiz.png', 'Renal 100 Questions Quiz')">
+              <img src="assets/live_sites/renal_100_quiz.png" alt="Renal 100 Questions Quiz">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 عرض الشاشة كاملة" data-en="🔍 View Full Screen">🔍 عرض الشاشة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-green" data-ar="بنك أسئلة تفاعلي" data-en="Interactive Question Bank">بنك أسئلة تفاعلي</span>
+              <h3>Renal 100 Questions Quiz</h3>
+              <p data-ar="كويز طبي تفاعلي من 100 سؤال في Renal Module مع تصحيح فوري وشرح منظم ومؤشر تقدم."
+                 data-en="Interactive 100-question Renal Module medical quiz with instant grading, structured explanations, and progress tracking.">
+                كويز طبي تفاعلي من 100 سؤال في Renal Module مع تصحيح فوري وشرح منظم ومؤشر تقدم.
+              </p>
+            </div>
+          </article>
+
+          <!-- 2. Psychiatry: Practical MCQ Unsolved & Written Answered -->
+          <article class="project-card" data-cat="psych">
+            <div class="peek-box light" onclick="openModal('assets/selected/psych_2_practical_unsolved.png', 'Psychiatry Practical MCQ (Unsolved) &amp; Written (Answered)')">
+              <img src="assets/selected/psych_2_practical_unsolved.png" alt="Psychiatry Practical MCQ Unsolved">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 الصفحة كاملة" data-en="🔍 Full Page">🔍 الصفحة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-dark" data-ar="Psychiatry &bull; عملي" data-en="Psychiatry &bull; Practical">Psychiatry &bull; عملي</span>
+              <h3 data-ar="Practical MCQ (Unsolved) &amp; Written (Answered)" data-en="Practical MCQ (Unsolved) &amp; Written (Answered)">Practical MCQ (Unsolved) &amp; Written (Answered)</h3>
+              <p data-ar="نسخة عملي منظمة بالمحاضرة بأسئلة اختيار من متعدد غير محلولة للتدريب مع إجابات الأسئلة المقالية."
+                 data-en="Lecture-indexed Practical practice booklet combining unsolved MCQs with answered written items.">
+                نسخة عملي منظمة بالمحاضرة بأسئلة اختيار من متعدد غير محلولة للتدريب مع إجابات الأسئلة المقالية.
+              </p>
+            </div>
+          </article>
+
+          <!-- 3. Psychiatry: Theory MCQ Bank Highlighted -->
+          <article class="project-card" data-cat="psych">
+            <div class="peek-box light" onclick="openModal('assets/selected/psych_theory_highlighted.png', 'Psychiatry Theory MCQ Bank — Highlighted (Solved)')">
+              <img src="assets/selected/psych_theory_highlighted.png" alt="Psychiatry Theory MCQ Bank Highlighted">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 الصفحة كاملة" data-en="🔍 Full Page">🔍 الصفحة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="Psychiatry &bull; Highlighted" data-en="Psychiatry &bull; Highlighted">Psychiatry &bull; Highlighted</span>
+              <h3 data-ar="Psychiatry Theory MCQ Bank (Highlighted)" data-en="Psychiatry Theory MCQ Bank (Highlighted)">Psychiatry Theory MCQ Bank (Highlighted)</h3>
+              <p data-ar="بنك الإجابات النظري المحلول بتظليل واضح للإجابة الصحيحة على كل سؤال للمراجعة السريعة."
+                 data-en="Solved Theory MCQ answer bank with clearly highlighted correct options for quick revision.">
+                بنك الإجابات النظري المحلول بتظليل واضح للإجابة الصحيحة على كل سؤال للمراجعة السريعة.
+              </p>
+            </div>
+          </article>
+
+          <!-- 5. Psychiatry Unsolved Written Questions -->
+          <article class="project-card" data-cat="psych">
+            <div class="peek-box light" onclick="openModal('assets/v3/psych_unsolved_written.png', 'Psychiatry Written Practice Bank — Unsolved')">
+              <img src="assets/v3/psych_unsolved_written.png" alt="Psychiatry Unsolved Questions">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 الصفحة كاملة" data-en="🔍 Full Page">🔍 الصفحة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge" data-ar="Psychiatry &bull; أسئلة بدون إجابة" data-en="Psychiatry &bull; Unsolved">Psychiatry &bull; أسئلة بدون إجابة</span>
+              <h3 data-ar="Psychiatry Written Practice Bank (بدون إجابة)" data-en="Psychiatry Written Practice Bank (Unsolved)">Psychiatry Written Practice Bank (بدون إجابة)</h3>
+              <p data-ar="أسئلة السيكاتري المقالية غير المحلولة مرتبة حسب المحاضرات مع تمييز أسئلة السنوات السابقة."
+                 data-en="Unsolved Psychiatry written questions arranged by lecture with past-year tags for self-testing.">
+                أسئلة السيكاتري المقالية غير المحلولة مرتبة حسب المحاضرات مع تمييز أسئلة السنوات السابقة.
+              </p>
+            </div>
+          </article>
+
+          <!-- 4. Psychiatry: MCQ Answer Key Grid (Q1-Q343) -->
+          <article class="project-card" data-cat="psych">
+            <div class="peek-box light" onclick="openModal('assets/final_picks/ak_p52.png', 'Psychiatry Theory MCQ — Answer Key (Q1–Q343)')">
+              <img src="assets/final_picks/ak_p52.png" alt="Psychiatry MCQ Answer Key">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 الصفحة كاملة" data-en="🔍 Full Page">🔍 الصفحة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="Psychiatry &bull; مفاتيح الحل" data-en="Psychiatry &bull; Answer Key">Psychiatry &bull; مفاتيح الحل</span>
+              <h3 data-ar="Psychiatry MCQ — مفاتيح الحل في النهاية (Q1–Q343)" data-en="Psychiatry MCQ — Answer Key Grid (Q1–Q343)">Psychiatry MCQ — مفاتيح الحل في النهاية (Q1–Q343)</h3>
+              <p data-ar="صفحة مفاتيح الإجابة المنظمة في جدول واضح في نهاية ملف الأسئلة غير المحلولة للمراجعة السريعة."
+                 data-en="Structured Answer Key table placed at the end of the unsolved MCQ booklet for fast self-checking.">
+                صفحة مفاتيح الإجابة المنظمة في جدول واضح في نهاية ملف الأسئلة غير المحلولة للمراجعة السريعة.
+              </p>
+            </div>
+          </article>
+
+          <!-- 5. Psychiatry: Written Model Answers (Solved) -->
+          <article class="project-card" data-cat="psych">
+            <div class="peek-box light" onclick="openModal('assets/final_picks/written_answered_p1.png', 'Psychiatry Written — Model Answers (Solved)')">
+              <img src="assets/final_picks/written_answered_p1.png" alt="Psychiatry Written Model Answers">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 الصفحة كاملة" data-en="🔍 Full Page">🔍 الصفحة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-green" data-ar="Psychiatry &bull; مقالي محلول" data-en="Psychiatry &bull; Solved Written">Psychiatry &bull; مقالي محلول</span>
+              <h3 data-ar="Psychiatry Written — Model Answers (مقالي محلول)" data-en="Psychiatry Written — Model Answers">Psychiatry Written — Model Answers (مقالي محلول)</h3>
+              <p data-ar="ملف الإجابات النموذجية للأسئلة المقالية مرتبة بالمحاضرات بنقاط مختصرة وواضحة وجاهزة للمذاكرة."
+                 data-en="Model answers booklet for Psychiatry written questions organized by lecture in crisp bullet points.">
+                ملف الإجابات النموذجية للأسئلة المقالية مرتبة بالمحاضرات بنقاط مختصرة وواضحة وجاهزة للمذاكرة.
+              </p>
+            </div>
+          </article>
+
+          <!-- Selected Psychiatry Practical: Page 8 (Pain at a Glance Mind Map) -->
+          <article class="project-card" data-cat="psych">
+            <div class="peek-box light" onclick="openModal('assets/final_picks/psych_practical_p8.png', 'Psychiatry Practical — Page 8 (Pain at a Glance)')">
+              <img src="assets/final_picks/psych_practical_p8.png" alt="Psychiatry Practical Page 8">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 الصفحة كاملة" data-en="🔍 Full Page">🔍 الصفحة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-green" data-ar="Psychiatry عملي &bull; ص 8" data-en="Practical &bull; p.8">Psychiatry عملي &bull; ص 8</span>
+              <h3 data-ar="Psychiatry Practical — Pain at a Glance (خريطة ذهنية)" data-en="Psychiatry Practical — Pain at a Glance Mind Map">Psychiatry Practical — Pain at a Glance (خريطة ذهنية)</h3>
+              <p data-ar="ملخص بصري وخريطة ذهنية واضحة لموضوع الألم مع خطة التعامل والنقاط الأساسية للامتحان."
+                 data-en="Visual mind-map summary for Pain management paired with key takeaways and case framework.">
+                ملخص بصري وخريطة ذهنية واضحة لموضوع الألم مع خطة التعامل والنقاط الأساسية للامتحان.
+              </p>
+            </div>
+          </article>
+
+          <!-- Selected Anatomy Urinary: Page 26 (Male Urethra) -->
+          <article class="project-card" data-cat="anatomy">
+            <div class="peek-box light" onclick="openModal('assets/final_picks/anatomy_urinary_p26.png', 'Anatomy Urinary — Page 26 (Male Urethra)')">
+              <img src="assets/final_picks/anatomy_urinary_p26.png" alt="Anatomy Urinary Page 26">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 الصفحة كاملة" data-en="🔍 Full Page">🔍 الصفحة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge" data-ar="Anatomy Urinary &bull; ص 26" data-en="Anatomy Urinary &bull; p.26">Anatomy Urinary &bull; ص 26</span>
+              <h3 data-ar="Anatomy Urinary — Male Urethra (مذكرة الأناتومي)" data-en="Anatomy Urinary — Male Urethra">Anatomy Urinary — Male Urethra (مذكرة الأناتومي)</h3>
+              <p data-ar="صفحة منظمة من مذكرة الأناتومي الأساسية بتصميم Data Team 62 تشرح الأجزاء والأطوال مع رسم توضيحي."
+                 data-en="Clean page from the main Anatomy booklet featuring lengths, subdivisions, and labeled illustration.">
+                صفحة منظمة من مذكرة الأناتومي الأساسية بتصميم Data Team 62 تشرح الأجزاء والأطوال مع رسم توضيحي.
+              </p>
+            </div>
+          </article>
+
+          <!-- Selected Embryology Urinary: Page 20 -->
+          <article class="project-card" data-cat="anatomy">
+            <div class="peek-box light" onclick="openModal('assets/final_picks/embryo_urinary_p20.png', 'Embryology Urinary — Page 20 (Polycystic Kidney &amp; Accessory Artery)')">
+              <img src="assets/final_picks/embryo_urinary_p20.png" alt="Embryology Urinary Page 20">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 الصفحة كاملة" data-en="🔍 Full Page">🔍 الصفحة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="Embryology Urinary &bull; ص 20" data-en="Embryology &bull; p.20">Embryology Urinary &bull; ص 20</span>
+              <h3 data-ar="Embryology Urinary — Polycystic Kidney &amp; Accessory Artery" data-en="Embryology Urinary — Polycystic Kidney &amp; Accessory Artery">Embryology Urinary — Polycystic Kidney &amp; Accessory Artery</h3>
+              <p data-ar="تنظيم بصري لموضوعات العيوب الخلقية للكلية مع صور توضيحية وتنسيق Data Team 62."
+                 data-en="Visual breakdown of Congenital Polycystic Kidney and Accessory Renal Artery with clean diagrams.">
+                تنظيم بصري لموضوعات العيوب الخلقية للكلية مع صور توضيحية وتنسيق Data Team 62.
+              </p>
+            </div>
+          </article>
+
+          <!-- Selected Embryology Urinary: Page 27 -->
+          <article class="project-card" data-cat="anatomy">
+            <div class="peek-box light" onclick="openModal('assets/final_picks/embryo_urinary_p27.png', 'Embryology Urinary — Page 27 (Congenital Anomalies)')">
+              <img src="assets/final_picks/embryo_urinary_p27.png" alt="Embryology Urinary Page 27">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 الصفحة كاملة" data-en="🔍 Full Page">🔍 الصفحة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-teal" data-ar="Embryology Urinary &bull; ص 27" data-en="Embryology &bull; p.27">Embryology Urinary &bull; ص 27</span>
+              <h3 data-ar="Embryology Urinary — Congenital Anomalies (Hypospadias / Epispadias)" data-en="Embryology Urinary — Congenital Anomalies">Embryology Urinary — Congenital Anomalies (Hypospadias / Epispadias)</h3>
+              <p data-ar="شرح بصري لعيوب المثانة الخلقية وHypospadias وEpispadias مع رسومات مقارنة واضحة."
+                 data-en="Illustrated guide covering bladder exstrophy, hypospadias, and epispadias with crisp comparison visuals.">
+                شرح بصري لعيوب المثانة الخلقية وHypospadias وEpispadias مع رسومات مقارنة واضحة.
+              </p>
+            </div>
+          </article>
+
+          <!-- 7. Anatomy Questions Only (Unsolved) -->
+          <article class="project-card" data-cat="anatomy">
+            <div class="peek-box light" onclick="openModal('assets/v3/anat_unsolved_q.png', 'Anatomy Urinary — Questions Only (Unsolved)')">
+              <img src="assets/v3/anat_unsolved_q.png" alt="Anatomy Unsolved Questions">
+              <div class="peek-fade"></div>
+              <span class="zoom-hint" data-ar="🔍 الصفحة كاملة" data-en="🔍 Full Page">🔍 الصفحة كاملة</span>
+            </div>
+            <div class="project-body">
+              <span class="badge badge-dark" data-ar="Anatomy &bull; بدون إجابة" data-en="Anatomy &bull; Unsolved">Anatomy &bull; بدون إجابة</span>
+              <h3 data-ar="Anatomy Urinary — Questions Only (أسئلة بدون إجابة)" data-en="Anatomy Urinary — Questions Only">Anatomy Urinary — Questions Only (أسئلة بدون إجابة)</h3>
+              <p data-ar="نسخة التدريب من أسئلة الأناتومي بدون إجابات، بتصميم مريح ومقسمة بوضوح حسب الجزء التشريحي."
+                 data-en="Clean unsolved Anatomy question sheet grouped by organ/topic for active recall practice.">
+                نسخة التدريب من أسئلة الأناتومي بدون إجابات، بتصميم مريح ومقسمة بوضوح حسب الجزء التشريحي.
+              </p>
+            </div>
+          </article>
+
+
+        </div>
+      </section>
+
+      <!-- Expanded Technical & AI Automation Projects -->
+      <section>
+        <div class="sec-head">
+          <div>
+            <h2 data-ar="المشاريع التقنية وبوتات الـ AI والأتمتة (8 مشاريع حقيقية)" data-en="Technical, AI Agent &amp; Automation Projects (8 Built Projects)">المشاريع التقنية وبوتات الـ AI والأتمتة (8 مشاريع حقيقية)</h2>
+            <p data-ar="مشاريع برمجية وأتمتة منفّذة فعلياً باستخدام Python وC/C++ وQt وHTML/JS/PHP وAPIs" data-en="Real software, bots, and AI workflows built with Python, C/C++, Qt, Web tech, and APIs">مشاريع برمجية وأتمتة منفّذة فعلياً باستخدام Python وC/C++ وQt وHTML/JS/PHP وAPIs</p>
+          </div>
+        </div>
+        <div class="bots-grid">
+          <div class="bot-card">
+            <div class="bot-icon">🌉</div>
+            <div>
+              <h3>WhatsApp–Telegram Bridge &amp; Unified Chat Hub v1.0.0</h3>
+              <p data-ar="جسر ربط محلي يوحّد محادثات WhatsApp وTelegram في لوحة تحكم واحدة مع واجهة API داخلية آمنة (Loopback)." data-en="Local bridge uniting WhatsApp and Telegram messages into one Unified Chat Hub with a secure loopback API.">جسر ربط محلي يوحّد محادثات WhatsApp وTelegram في لوحة تحكم واحدة مع واجهة API داخلية آمنة (Loopback).</p>
+              <div class="bot-tags"><span class="bot-tag">Python</span><span class="bot-tag">Baileys API</span><span class="bot-tag">Telethon</span><span class="bot-tag">REST API</span></div>
+            </div>
+          </div>
+
+          <div class="bot-card">
+            <div class="bot-icon">🧠</div>
+            <div>
+              <h3>Data62 NextGen Agent &amp; Autonomous Desktop Agent</h3>
+              <p data-ar="أنظمة وكلاء ذكاء اصطناعي (AI Agents) ومحرك تحليل بيانات (Data62 Analysis Engine) لأتمتة المهام والملفات المعقدة." data-en="Autonomous AI Agent systems and Data62 Analysis Engine automating multi-step workflows and document pipelines.">أنظمة وكلاء ذكاء اصطناعي (AI Agents) ومحرك تحليل بيانات (Data62 Analysis Engine) لأتمتة المهام والملفات المعقدة.</p>
+              <div class="bot-tags"><span class="bot-tag">AI Agents</span><span class="bot-tag">Python</span><span class="bot-tag">n8n</span><span class="bot-tag">Workflows</span></div>
+            </div>
+          </div>
+
+          <div class="bot-card">
+            <div class="bot-icon">🤖</div>
+            <div>
+              <h3>Telegram Agent Hub (MVP v0.3) &amp; AGTelegram / agy_group_bot</h3>
+              <p data-ar="منظومة بوتات تيليجرام متعددة لإدارة القنوات والمجموعات مع أوامر تحكم (ON/OFF) وربط بـ ChatGPT ووكلاء AI." data-en="Multi-bot Telegram suite for group/channel management, ON/OFF controls, and ChatGPT / AI agent integrations.">منظومة بوتات تيليجرام متعددة لإدارة القنوات والمجموعات مع أوامر تحكم (ON/OFF) وربط بـ ChatGPT ووكلاء AI.</p>
+              <div class="bot-tags"><span class="bot-tag">Telegram API</span><span class="bot-tag">ChatGPT Bot</span><span class="bot-tag">Python</span></div>
+            </div>
+          </div>
+
+          <div class="bot-card">
+            <div class="bot-icon">🎓</div>
+            <div>
+              <h3>studyos-quiz-bot</h3>
+              <p data-ar="بوت اختبارات ومذاكرة تفاعلي على تيليجرام لتقديم الأسئلة وتصحيحها وتسهيل المراجعة للطلاب تلقائياً." data-en="Interactive Telegram study/quiz bot serving questions, grading answers, and streamlining student revision.">بوت اختبارات ومذاكرة تفاعلي على تيليجرام لتقديم الأسئلة وتصحيحها وتسهيل المراجعة للطلاب تلقائياً.</p>
+              <div class="bot-tags"><span class="bot-tag">EdTech Bot</span><span class="bot-tag">Python</span><span class="bot-tag">Quizzes</span></div>
+            </div>
+          </div>
+
+          <div class="bot-card">
+            <div class="bot-icon">🎙️</div>
+            <div>
+              <h3>Universal Transcribe Bot &amp; YouTube Downloaders</h3>
+              <p data-ar="أدوات تفريغ صوتي للمحاضرات العربية والإنجليزية وتحميل ومعالجة الصوت والفيديو (ضغط وتحسين الصوت) بـ ffmpeg." data-en="Bilingual AR/EN lecture transcription pipeline plus automated media downloaders &amp; ffmpeg processing tools.">أدوات تفريغ صوتي للمحاضرات العربية والإنجليزية وتحميل ومعالجة الصوت والفيديو (ضغط وتحسين الصوت) بـ ffmpeg.</p>
+              <div class="bot-tags"><span class="bot-tag">Transcription</span><span class="bot-tag">ffmpeg</span><span class="bot-tag">yt-dlp</span></div>
+            </div>
+          </div>
+
+          <div class="bot-card">
+            <div class="bot-icon">⚡</div>
+            <div>
+              <h3>Data62 Antigravity 77 Skills Library</h3>
+              <p data-ar="حزمة منظمة من 77 مهارة وسير عمل (AI Skills &amp; Workflows) قابلة لإعادة الاستخدام في صناعة المحتوى وفحص الجودة." data-en="Structured library of 77 reusable AI agent skills &amp; workflows for document creation, quizzes, and QA gates.">حزمة منظمة من 77 مهارة وسير عمل (AI Skills &amp; Workflows) قابلة لإعادة الاستخدام في صناعة المحتوى وفحص الجودة.</p>
+              <div class="bot-tags"><span class="bot-tag">77 AI Skills</span><span class="bot-tag">Prompt Eng.</span><span class="bot-tag">QA Pipelines</span></div>
+            </div>
+          </div>
+
+          <div class="bot-card">
+            <div class="bot-icon">🦠</div>
+            <div>
+              <h3>Bacteria_app / Bacteria_Final</h3>
+              <p data-ar="تطبيق ومشروع تفاعلي منظم (نسخ مطوّرة واختبارات سلوك) للتدريب العملي وبناء الواجهات." data-en="Interactive educational app project iterated across versions with structured testing and clean UI delivery.">تطبيق ومشروع تفاعلي منظم (نسخ مطوّرة واختبارات سلوك) للتدريب العملي وبناء الواجهات.</p>
+              <div class="bot-tags"><span class="bot-tag">App Dev</span><span class="bot-tag">Testing</span><span class="bot-tag">UI</span></div>
+            </div>
+          </div>
+
+          <div class="bot-card">
+            <div class="bot-icon">💻</div>
+            <div>
+              <h3>Coding Portfolio (C++, HTML, Python, Qt)</h3>
+              <p data-ar="تمارين ومشاريع عملية باستخدام C++ وHTML وPython، ومبتدئ في Qt لتطوير واجهات سطح المكتب." data-en="Hands-on exercises and projects using C++, HTML, and Python, with beginner experience in Qt desktop GUIs.">تمارين ومشاريع عملية باستخدام C++ وHTML وPython، ومبتدئ في Qt لتطوير واجهات سطح المكتب.</p>
+              <div class="bot-tags"><span class="bot-tag">C++</span><span class="bot-tag">HTML</span><span class="bot-tag">Python</span><span class="bot-tag">Qt (مبتدئ)</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section>
+        <div class="sec-head">
+          <h2 data-ar="خريطة المهارات والأدوات" data-en="Skills &amp; Proficiency Map">خريطة المهارات والأدوات</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3 data-ar="📘 محتوى طبي وتعليمي" data-en="📘 Medical &amp; EdTech">📘 محتوى طبي وتعليمي</h3>
+            <div class="meter"><div class="meter-top"><span data-ar="تنسيق PDF وPowerPoint" data-en="PDF &amp; PowerPoint Design">تنسيق PDF وPowerPoint</span><span>92%</span></div><div class="bar"><div class="bar-fill" style="width:92%"></div></div></div>
+            <div class="meter"><div class="meter-top"><span data-ar="بنوك أسئلة MCQ ومقالي" data-en="MCQ &amp; Written Banks">بنوك أسئلة MCQ ومقالي</span><span>90%</span></div><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+            <div class="meter"><div class="meter-top"><span>Anki (.apkg)</span><span>88%</span></div><div class="bar"><div class="bar-fill" style="width:88%"></div></div></div>
+          </div>
+          <div class="skill-card">
+            <h3 data-ar="⚙️ برمجة وبوتات وأتمتة" data-en="⚙️ Coding, Bots &amp; Automation">⚙️ برمجة وبوتات وأتمتة</h3>
+            <div class="meter"><div class="meter-top"><span>Python (Bots &amp; Scripts)</span><span>85%</span></div><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+            <div class="meter"><div class="meter-top"><span>HTML &amp; Study Trackers</span><span>85%</span></div><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+            <div class="meter"><div class="meter-top"><span>C++</span><span>70%</span></div><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+            <div class="meter"><div class="meter-top"><span data-ar="Qt (مبتدئ)" data-en="Qt (Beginner)">Qt (مبتدئ)</span><span>40%</span></div><div class="bar"><div class="bar-fill" style="width:40%"></div></div></div>
+          </div>
+          <div class="skill-card">
+            <h3 data-ar="🎧 ميديا وسوشيال ميديا" data-en="🎧 Media &amp; Social">🎧 ميديا وسوشيال ميديا</h3>
+            <div class="meter"><div class="meter-top"><span data-ar="إدارة صفحات ومودريشن" data-en="Social Media &amp; Moderation">إدارة صفحات ومودريشن</span><span>88%</span></div><div class="bar"><div class="bar-fill" style="width:88%"></div></div></div>
+            <div class="meter"><div class="meter-top"><span data-ar="تفريغ وتلخيص محاضرات" data-en="AR/EN Transcription">تفريغ وتلخيص محاضرات</span><span>86%</span></div><div class="bar"><div class="bar-fill" style="width:86%"></div></div></div>
+            <div class="meter"><div class="meter-top"><span data-ar="تعديل صوت وفيديو (ffmpeg)" data-en="Audio/Video Edits (ffmpeg)">تعديل صوت وفيديو (ffmpeg)</span><span>84%</span></div><div class="bar"><div class="bar-fill" style="width:84%"></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Languages -->
+      <section>
+        <div class="grid-2">
+          <div class="info-card">
+            <h3 data-ar="🎓 التعليم" data-en="🎓 Education">🎓 التعليم</h3>
+            <div class="meta" data-ar="كلية الطب — جامعة الأزهر بالقاهرة &bull; مصر" data-en="Faculty of Medicine — Al-Azhar University, Cairo &bull; Egypt">كلية الطب — جامعة الأزهر بالقاهرة &bull; مصر</div>
+            <p data-ar="مشارك في إنتاج وتنسيق المذكرات وبنوك الأسئلة الطبية ضمن فريق Data Team 62." data-en="Contributor to medical study notes and question-bank formatting within Data Team 62.">مشارك في إنتاج وتنسيق المذكرات وبنوك الأسئلة الطبية ضمن فريق Data Team 62.</p>
+          </div>
+          <div class="info-card">
+            <h3 data-ar="🌐 اللغات" data-en="🌐 Languages">🌐 اللغات</h3>
+            <div class="lang-row"><strong data-ar="العربية" data-en="Arabic">العربية</strong><span class="badge badge-green" data-ar="اللغة الأم" data-en="Native">اللغة الأم</span></div>
+            <div class="lang-row"><strong data-ar="الإنجليزية" data-en="English">الإنجليزية</strong><span class="badge" data-ar="B1–B2 (قراءة ومحتوى طبي وتقني)" data-en="B1–B2 (Intermediate / Technical)">B1–B2 (قراءة ومحتوى طبي وتقني)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Market-Aligned Services & Real Project Pricing -->
+      <section>
+        <div class="sec-head">
+          <div>
+            <h2 data-ar="الخدمات والأسعار الحقيقية (مشاريع وخدمات جاهزة)" data-en="Services &amp; Real Market Rates">الخدمات والأسعار الحقيقية (مشاريع وخدمات جاهزة)</h2>
+            <p data-ar="أسعار واقعية بناءً على السوق الفعلي في مستقل / نفذلي / خمسات / Fiverr" data-en="Realistic rates aligned with Mostaql / Nafezly / Khamsat / Fiverr">أسعار واقعية بناءً على السوق الفعلي في مستقل / نفذلي / خمسات / Fiverr</p>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3 data-ar="📚 Anki &amp; مذكرات PDF" data-en="📚 Anki &amp; PDF Guides">📚 Anki &amp; مذكرات PDF</h3>
+            <p style="font-size:12.5px;color:#475569;margin-bottom:8px;" data-ar="تحويل PDF/محاضرات لكروت Anki (.apkg) أو تنسيق مذكرة/بنك أسئلة PDF." data-en="PDF/lectures to Anki (.apkg) decks or formatted study PDFs &amp; MCQ banks.">تحويل PDF/محاضرات لكروت Anki (.apkg) أو تنسيق مذكرة/بنك أسئلة PDF.</p>
+            <span class="badge badge-green" data-ar="بسيط: $5–$15 | ملف كامل: $20–$50+" data-en="Starter: $5–$15 | Full File: $20–$50+">بسيط: $5–$15 | ملف كامل: $20–$50+</span>
+          </div>
+          <div class="skill-card">
+            <h3 data-ar="💻 اختبارات HTML ومعسكرات" data-en="💻 HTML Quizzes &amp; Trackers">💻 اختبارات HTML ومعسكرات</h3>
+            <p style="font-size:12.5px;color:#475569;margin-bottom:8px;" data-ar="صفحة اختبار تفاعلي أو لوحة Revision Camp بملف HTML واحد بدون سيرفر." data-en="Single-file offline HTML quiz or Revision Camp tracker (RTL/LTR).">صفحة اختبار تفاعلي أو لوحة Revision Camp بملف HTML واحد بدون سيرفر.</p>
+            <span class="badge badge-green" data-ar="كويز بسيط: $15–$25 | معسكر كامل: $30–$50+" data-en="Quiz: $15–$25 | Full Tracker: $30–$50+">كويز بسيط: $15–$25 | معسكر كامل: $30–$50+</span>
+          </div>
+          <div class="skill-card">
+            <h3 data-ar="🤖 بوتات Telegram / WhatsApp / n8n" data-en="🤖 Telegram / WhatsApp / n8n">🤖 بوتات Telegram / WhatsApp / n8n</h3>
+            <p style="font-size:12.5px;color:#475569;margin-bottom:8px;" data-ar="بوتات ردود آلية، ربط n8n، أو وكلاء ذكاء اصطناعي (AI Agents)." data-en="Auto-reply bots, n8n workflows, and AI Agent integrations.">بوتات ردود آلية، ربط n8n، أو وكلاء ذكاء اصطناعي (AI Agents).</p>
+            <span class="badge badge-green" data-ar="بوت بسيط: $10–$25 | AI / API: $30–$50+" data-en="Basic Bot: $10–$25 | AI / API: $30–$50+">بوت بسيط: $10–$25 | AI / API: $30–$50+</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <div class="cta-box">
+        <div>
+          <h3 data-ar="جاهز نبدأ مشروعك الجاي؟" data-en="Ready to start your next project?">جاهز نبدأ مشروعك الجاي؟</h3>
+          <p data-ar="ابعتلي رسالة على واتساب فيها نوع الخدمة أو عينة صغيرة وهرد عليك فوراً." data-en="Send a quick WhatsApp message with your service idea or sample file.">ابعتلي رسالة على واتساب فيها نوع الخدمة أو عينة صغيرة وهرد عليك فوراً.</p>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/201109193323" target="_blank" rel="noopener" data-ar="واتساب: 01109193323" data-en="WhatsApp: +20 110 919 3323">واتساب: 01109193323</a>
+      </div>
+      <div class="foot-note" data-ar="معاذ إبراهيم أحمد أحمد &bull; بورتفوليو وسيرة ذاتية (2026–2027)" data-en="Moaz Ibrahim Ahmed Ahmed &bull; Visual Portfolio &amp; CV (2026–2027)">معاذ إبراهيم أحمد أحمد &bull; بورتفوليو وسيرة ذاتية (2026–2027)</div>
+    </div>
+  </main>
+
+  <!-- Full-Page Lightbox Modal -->
+  <div class="modal" id="modal" onclick="closeModal()">
+    <div class="modal-inner" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <img id="modalImg" src="" alt="Full Page Preview">
+      <div class="modal-cap" id="modalCap"></div>
+      <div class="modal-nav" id="modalNav" style="display:none;">
+        <button onclick="stepGallery(-1)">‹ السابق</button>
+        <span id="galleryCounter">1 / 33</span>
+        <button onclick="stepGallery(1)">التالي ›</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  let currentLang = 'ar';
+  let galleryIndex = -1;
+  const embryoTotal = 33;
+  function embryoSrc(i) {
+    const n = String(i + 1).padStart(2, '0');
+    return `assets/v3/embryo_all/p-${n}.jpg`;
+  }
+  function openEmbryoGallery(startIdx) {
+    galleryIndex = startIdx;
+    document.getElementById('modalNav').style.display = 'flex';
+    updateGallery();
+    document.getElementById('modal').classList.add('open');
+  }
+  function stepGallery(delta) {
+    if (galleryIndex < 0) return;
+    galleryIndex = (galleryIndex + delta + embryoTotal) % embryoTotal;
+    updateGallery();
+  }
+  function updateGallery() {
+    document.getElementById('modalImg').src = embryoSrc(galleryIndex);
+    document.getElementById('modalCap').textContent = `Embryo Urinary — Page ${galleryIndex + 1} of ${embryoTotal}`;
+    document.getElementById('galleryCounter').textContent = `${galleryIndex + 1} / ${embryoTotal}`;
+  }
+  function toggleLang() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    const html = document.documentElement;
+    html.lang = currentLang;
+    html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'English' : 'عربي';
+    document.title = currentLang === 'ar' ? 'معاذ إبراهيم أحمد — Portfolio & CV' : 'Moaz Ibrahim Ahmed — Portfolio & CV';
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + currentLang);
+    });
+  }
+  function filterProjects(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.classList.toggle('hidden', !(cat === 'all' || card.getAttribute('data-cat') === cat));
+    });
+  }
+  function openModal(src, title) {
+    galleryIndex = -1;
+    document.getElementById('modalNav').style.display = 'none';
+    document.getElementById('modalImg').src = src;
+    document.getElementById('modalCap').textContent = title;
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+    if (galleryIndex >= 0 && e.key === 'ArrowRight') stepGallery(1);
+    if (galleryIndex >= 0 && e.key === 'ArrowLeft') stepGallery(-1);
+  });
+</script>
+</body>
+</html>
